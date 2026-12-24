@@ -6,6 +6,8 @@ server/data/miraj.json
 .DS_Store
 .env
 .env.local
+dist/
+.wrangler/
 
 
 # Fichiers de travail / références visuelles (ne pas publier sur le site)

@@ -27,7 +27,7 @@ const corsOptions = {
       callback(new Error('Not allowed by CORS'));
     }
   },
-  methods: ['GET', 'POST', 'DELETE'],
+  methods: ['GET', 'POST', 'PATCH', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization']
 };
 
@@ -37,11 +37,12 @@ const corsOptions = {
 // permettre l'aperçu intégré. En production, la protection reste stricte.
 const cspDirectives = {
   defaultSrc: ["'self'"],
-  scriptSrc: ["'self'", "'unsafe-inline'"],
+  scriptSrc: ["'self'", "https://challenges.cloudflare.com"],
   styleSrc: ["'self'", "'unsafe-inline'", "fonts.googleapis.com"],
   fontSrc: ["'self'", "fonts.gstatic.com", "data:"],
   imgSrc: ["'self'", "data:", "https:"],
-  connectSrc: ["'self'"],
+  frameSrc: ["'self'", "https://www.google.com", "https://challenges.cloudflare.com"],
+  connectSrc: ["'self'", "https://challenges.cloudflare.com"],
   objectSrc: ["'none'"],
   baseUri: ["'self'"],
   formAction: ["'self'"],
@@ -96,15 +97,23 @@ const loginLimiter = rateLimit({
 
 // ── Anti-Spam (Honeypot + Timestamp) ──────────────────────────
 function antiSpam(req, res, next) {
+  if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+    return res.status(400).json({ error: 'Format de données invalide.' });
+  }
+
   // Honeypot : si le champ 'website' est rempli par un robot
-  if (req.body && req.body.website && String(req.body.website).trim() !== '') {
+  if (req.body.website && String(req.body.website).trim() !== '') {
     return res.json({ success: true });
   }
 
-  // Timestamp : si soumis trop rapidement (< 2500 ms après chargement page)
-  if (req.body && req.body._t) {
+  // Timestamp : si fourni, vérifier qu'il est cohérent et pas soumis trop rapidement (< 2500 ms)
+  if (req.body._t !== undefined && req.body._t !== null && req.body._t !== '') {
     const timestamp = Number(req.body._t);
-    if (!isNaN(timestamp) && (Date.now() - timestamp) < 2500) {
+    const now = Date.now();
+    if (!Number.isFinite(timestamp) || timestamp > now + 5000) {
+      return res.status(400).json({ error: 'Requête invalide.' });
+    }
+    if ((now - timestamp) < 2500) {
       return res.status(429).json({ error: 'Soumission trop rapide, veuillez patienter.' });
     }
   }
@@ -113,14 +122,21 @@ function antiSpam(req, res, next) {
 }
 
 // ── Sanitization Body ─────────────────────────────────────────
+const PASSWORD_KEYS = new Set(['password', 'current', 'currentPassword', 'newPassword', 'smtp_pass', 'turnstile_secret']);
+
 function sanitizeString(key, val) {
   if (typeof val !== 'string') return val;
+  if (PASSWORD_KEYS.has(key)) return val.slice(0, 200);
   // Retirer balises HTML
   let clean = val.replace(/<[^>]*>/g, '');
   // Retirer caractères de contrôle (sauf sauts de ligne et tabulations utiles)
   clean = clean.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '');
   clean = clean.trim();
-  const maxLen = (key === 'message') ? 4000 : 200;
+  const maxLen =
+    key === 'message' ? 4000 :
+    key === 'notes' ? 2000 :
+    (key === 'cf-turnstile-response' || key === 'cf_turnstile_response') ? 2048 :
+    200;
   return clean.slice(0, maxLen);
 }
 

@@ -51,14 +51,33 @@
       "@type": ["LegalService", "ProfessionalService"],
       "@id": "https://miraj-recouv.com/#organization",
       "name": "MIRAJ Recouvrement",
+      "legalName": "MIRAJ Recouvrement SARL",
       "url": "https://miraj-recouv.com/",
-      "logo": "https://miraj-recouv.com/assets/img/logo-miraj.png",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://miraj-recouv.com/assets/img/logo-miraj.png",
+        "width": 1080,
+        "height": 664
+      },
       "image": "https://miraj-recouv.com/assets/img/og-miraj.jpg",
-      "description": "MIRAJ est spécialisé dans le recouvrement de créances amiable et judiciaire en Tunisie et à l'international, la relance commerciale et la formation juridique.",
+      "description": "MIRAJ est un cabinet tunisien spécialisé dans le recouvrement de créances amiable et judiciaire en Tunisie et à l'international, l'externalisation de la relance commerciale, les études de solvabilité et la formation juridique. Honoraires 100% au résultat.",
+      "knowsAbout": [
+        "Recouvrement de créances en Tunisie",
+        "Recouvrement amiable",
+        "Recouvrement judiciaire",
+        "Injonction de payer en Tunisie",
+        "Saisie conservatoire",
+        "Relance commerciale B2B",
+        "Étude de solvabilité entreprise",
+        "Formation gestion du risque client",
+        "Conformité Banque Centrale de Tunisie (BCT)"
+      ],
       "telephone": "+216-20-309-212",
       "email": "info@miraj-recouv.com",
       "sameAs": [
-        "https://wa.me/21620309212"
+        "https://wa.me/21620309212",
+        "https://www.linkedin.com/company/miraj-recouvrement",
+        "https://www.facebook.com/miraj.recouvrement"
       ],
       "contactPoint": [
         {
@@ -91,14 +110,15 @@
       },
       "hasMap": "https://www.google.com/maps?q=36.7617263,10.2248333&z=17",
       "areaServed": [
-        {
-          "@type": "Country",
-          "name": "Tunisie"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "International"
-        }
+        { "@type": "Country", "name": "Tunisie" },
+        { "@type": "City", "name": "Tunis" },
+        { "@type": "City", "name": "Ben Arous" },
+        { "@type": "City", "name": "Ariana" },
+        { "@type": "City", "name": "Sfax" },
+        { "@type": "City", "name": "Sousse" },
+        { "@type": "City", "name": "Bizerte" },
+        { "@type": "City", "name": "Nabeul" },
+        { "@type": "AdministrativeArea", "name": "International" }
       ],
       "openingHoursSpecification": [
         {
@@ -164,6 +184,45 @@
       "inLanguage": "fr"
     },
     {
+      "@type": "WebPage",
+      "@id": "https://miraj-recouv.com/#webpage",
+      "url": "https://miraj-recouv.com/",
+      "name": "Recouvrement de créances en Tunisie | MIRAJ Recouvrement",
+      "isPartOf": { "@id": "https://miraj-recouv.com/#website" },
+      "about": { "@id": "https://miraj-recouv.com/#organization" },
+      "inLanguage": "fr",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": ["h1", ".hero-v2-sub", ".faq-body-v2"]
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://miraj-recouv.com/#howto-recouvrement",
+      "name": "Comment recouvrer une créance impayée en Tunisie avec MIRAJ",
+      "description": "Processus en trois étapes de la prise en charge sous 48h jusqu'à l'encaissement effectif.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Audit de faisabilité et de solvabilité sous 48h",
+          "text": "Analyse des justificatifs (factures, bons de livraison, contrats) et vérification de la solvabilité du débiteur."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Recouvrement amiable prioritaire",
+          "text": "Relances multi-canaux personnalisées, négociation ferme mais diplomatique, accord de règlement ou mise en demeure formelle."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Procédure judiciaire et exécution forcée si nécessaire",
+          "text": "Injonction de payer, saisie conservatoire puis exécution forcée avec nos avocats et huissiers partenaires en Tunisie."
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "@id": "https://miraj-recouv.com/#faq",
       "mainEntity": [
@@ -222,6 +281,30 @@
             "@type": "Answer",
             "text": "Les factures, bons de commande/livraison, contrats, échanges avec le débiteur et ses coordonnées complètes sont indispensables pour constituer un dossier solide."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle est la différence entre recouvrement amiable et recouvrement judiciaire en Tunisie ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le recouvrement amiable repose sur la négociation, les relances structurées et la mise en demeure afin d'obtenir un paiement rapide sans procès ni détérioration de la relation client. Le recouvrement judiciaire intervient uniquement en cas de refus ou de contestation persistante, via les tribunaux tunisiens, avocats et huissiers-notaires."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment fonctionne la procédure d'injonction de payer en Tunisie ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prévue par le Code de Procédure Civile et Commerciale tunisien, l'injonction de payer permet d'obtenir rapidement un titre exécutoire lorsque la créance est certaine, liquide et exigible et appuyée par un écrit (facture acceptée, bon de livraison, contrat, traite ou chèque)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel est le délai de prescription d'une facture impayée en Tunisie ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En droit tunisien, le délai général de prescription est de 15 ans (article 402 du Code des Obligations et des Contrats), sous réserve de prescriptions spéciales plus courtes selon la nature de l'obligation ou l'effet de commerce. Toutefois, plus une créance vieillit, plus le taux de recouvrement baisse : agir dans les premiers mois est déterminant."
+          }
         }
       ]
     }
@@ -229,1818 +312,20 @@
 }
 </script>
 
-<!-- Polices Plus Jakarta Sans & Poppins -->
+<!-- Police Plus Jakarta Sans uniquement (optimisation poids CWV) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-  :root{
-    /* Palette Officielle MIRAJ Recouvrement */
-    --bg-main: #FAF9F6;
-    --bg-dark: #0F141C;
-    --paper: #FAF9F6;
-    --paper-soft: #F4F3EF;
-    --paper-card: #FFFFFF;
-    --paper-line: #EBEAE5;
-    
-    --ink: #111827;
-    --text-primary: #111827;
-    --text-secondary: #4B5563;
-    --text-muted: #6B7280;
-    
-    --emerald: #F5A623; /* Orange logo MIRAJ */
-    --emerald-dark: #D48E1A;
-    --emerald-light: #FFF5E3;
-    --emerald-soft: #FCE8C3;
-    
-    --btn-black: #18181B;
-    --btn-black-hover: #000000;
-    
-    --navy: #0F141C;
-    --orange: #F5A623;
-    --rust: #D48E1A;
-    
-    --radius-card: 20px;
-    --shadow-card: 0 10px 30px rgba(0,0,0,0.05);
-    --shadow-hover: 0 18px 40px rgba(0,0,0,0.09);
-    --maxw: 1200px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
-  }
-  body{
-    margin:0;
-    background:var(--bg-main);
-    color:var(--text-primary);
-    font-family:'Plus Jakarta Sans', 'Poppins', -apple-system, sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,h4{
-    font-family:'Plus Jakarta Sans', sans-serif;
-    margin:0;
-    color:var(--text-primary);
-    letter-spacing:-0.03em;
-    font-weight:700;
-  }
-  p{margin:0;}
-  a{color:inherit;}
-  img{max-width:100%; display:block;}
-  .container{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
-  ::selection{background:var(--emerald-soft); color:var(--emerald-dark);}
-  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
-    outline:2px solid var(--emerald);
-    outline-offset:3px;
-  }
-
-  /* Global section sub */
-  .section-sub {
-    font-size: 1rem;
-    color: #4B5563;
-    max-width: 600px;
-    line-height: 1.6;
-    margin-top: 12px;
-  }
-
-  /* Honeypot field (hidden from legitimate users) */
-  .hp-field {
-    position: absolute !important;
-    left: -9999px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    opacity: 0;
-  }
-
-  /* ---------- dossier corner-fold device ---------- */
-  .fold-corner{position:relative;}
-  .fold-corner::after{
-    content:"";
-    position:absolute; top:0; right:0;
-    width:26px; height:26px;
-    background:linear-gradient(135deg, transparent 50%, rgba(21,23,28,0.09) 50%);
-  }
-
-  /* ================================================================
-     HEADER & NAVIGATION (Design 2026 Exact)
-  ================================================================ */
-  header {
-    position: sticky; top: 0; z-index: 200;
-    background: #FAF9F6;
-    border-bottom: 1px solid #EBEAE5;
-    transition: all 0.2s ease;
-  }
-  .nav-row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 28px;
-    max-width: var(--maxw); margin: 0 auto;
-    height: 80px;
-  }
-
-  /* Logo Vectoriel MIRAJ */
-  .brand-lockup {
-    display: inline-flex; align-items: center;
-    text-decoration: none;
-  }
-  .brand-logo {
-    height: 58px;
-    width: auto;
-    display: block;
-  }
-
-  /* Nav Links */
-  nav.primary-nav { display: flex; align-items: center; gap: 32px; }
-  nav.primary-nav ul {
-    list-style: none; display: flex; align-items: center; gap: 28px;
-    margin: 0; padding: 0;
-  }
-  nav.primary-nav ul li a {
-    text-decoration: none;
-    color: #4B5563;
-    font-size: 0.92rem; font-weight: 500;
-    transition: color 0.18s;
-  }
-  nav.primary-nav ul li a:hover { color: #111827; }
-
-  /* Dropdown */
-  .has-sub { position: relative; }
-  .sub-menu {
-    display: none; position: absolute; top: calc(100% + 12px); left: -16px;
-    background: #ffffff;
-    border: 1px solid #EBEAE5;
-    border-radius: 16px;
-    box-shadow: 0 20px 45px rgba(0,0,0,0.08);
-    min-width: 360px; padding: 12px;
-    animation: ddFadeIn 0.18s ease;
-    z-index: 10;
-  }
-  @keyframes ddFadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .has-sub:hover .sub-menu, .has-sub:focus-within .sub-menu { display: block; }
-  .sub-menu-item {
-    display: flex; align-items: flex-start; gap: 14px;
-    padding: 12px; border-radius: 10px;
-    text-decoration: none !important;
-    transition: background 0.15s;
-  }
-  .sub-menu-item:hover { background: #FFF5E3; }
-  .sub-menu-icon-wrap {
-    width: 36px; height: 36px; border-radius: 10px;
-    background: #FCE8C3;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    color: #F5A623;
-  }
-  .sub-menu-content h4 {
-    font-size: 0.88rem; font-weight: 700; color: #111827; margin: 0;
-  }
-  .sub-menu-item:hover .sub-menu-content h4 { color: #F5A623; }
-  .sub-menu-content p {
-    font-size: 0.76rem; color: #6B7280; margin: 2px 0 0 0; line-height: 1.35;
-  }
-
-  /* Nav Right CTA */
-  .nav-cta-group { display: flex; align-items: center; gap: 20px; }
-  .nav-phone-num {
-    font-size: 0.9rem; font-weight: 600; color: #111827; text-decoration: none;
-    display: inline-flex; align-items: center; gap: 8px;
-    transition: color 0.2s ease;
-  }
-  .nav-phone-num .phone-chip {
-    width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
-    background: #F5A623; color: #ffffff;
-    display: inline-flex; align-items: center; justify-content: center;
-    box-shadow: 0 3px 8px rgba(245,166,35,0.32);
-    transition: transform 0.25s ease, background 0.25s ease, border-radius 0.25s ease;
-  }
-  .nav-phone-num:hover { color: #F5A623; }
-  .nav-phone-num:hover .phone-chip {
-    transform: scale(1.12) rotate(-8deg);
-    background: #111827;
-    border-radius: 50%;
-  }
-
-  /* Bouton noir pill avec hover animé */
-  .btn-black-pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: #18181B; color: #ffffff;
-    font-size: 0.88rem; font-weight: 600;
-    padding: 10px 22px; border-radius: 50px;
-    text-decoration: none;
-    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    border: none; cursor: pointer;
-    white-space: nowrap;
-  }
-  .btn-black-pill:hover {
-    background: #000000;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
-  }
-  .btn-black-pill svg {
-    transition: transform 0.2s ease;
-  }
-  .btn-black-pill:hover svg {
-    transform: translateX(3px);
-  }
-
-  .btn-white-pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: #FAF9F6; color: #18181B;
-    font-size: 0.88rem; font-weight: 600;
-    padding: 10px 22px; border-radius: 50px;
-    text-decoration: none;
-    border: 1.5px solid #E4E4E7;
-    transition: border-color 0.2s, background 0.2s, transform 0.2s ease;
-    white-space: nowrap;
-  }
-  .btn-white-pill:hover {
-    border-color: #18181B; background: #ffffff; transform: translateY(-1px);
-  }
-
-  .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
-  .menu-toggle span { display: block; width: 24px; height: 2px; background: #111827; margin: 5px 0; }
-
-  /* Section Eyebrow Standard */
-  .section-eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 0.75rem; font-weight: 700;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    color: #F5A623;
-    margin-bottom: 14px;
-  }
-
-  /* ================================================================
-     HERO SECTION (Image 1 Mockup)
-  ================================================================ */
-  .hero-v2 {
-    background: radial-gradient(circle at 80% 20%, rgba(245, 166, 35, 0.08) 0%, transparent 60%), #FAF9F6;
-    padding: 60px 0 80px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-v2-grid {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    grid-template-areas:
-      "text image"
-      "cta image";
-    gap: 0 56px;
-    align-items: center;
-  }
-  .hero-v2-text { grid-area: text; min-width: 0; }
-  .hero-v2-cta { grid-area: cta; min-width: 0; }
-  .hero-v2-image-wrap { grid-area: image; }
-  /* Ligne de réassurance sous les boutons hero */
-  .hero-reassurance {
-    margin: 18px 0 0 0;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: #6B7280;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .hero-reassurance svg { color: #F5A623; flex-shrink: 0; }
-  .hero-reassurance .dot-sep { color: #D1D5DB; font-weight: 400; }
-  .hero-v2 h1 {
-    font-size: clamp(2.8rem, 5.2vw, 4.2rem);
-    font-weight: 800;
-    line-height: 1.06;
-    color: #111827;
-    letter-spacing: -0.035em;
-    margin-bottom: 24px;
-  }
-  .text-emerald-italic {
-    font-style: italic;
-    color: #F5A623;
-    font-weight: 400;
-  }
-  .hero-v2-sub {
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: #4B5563;
-    max-width: 490px;
-    margin-bottom: 32px;
-  }
-  .hero-v2-sub strong { color: #111827; font-weight: 700; }
-  .hero-v2-actions {
-    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-  }
-
-  /* Hero Trust points sous les boutons */
-  .hero-trust {
-    list-style: none;
-    margin: 28px 0 0 0;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    flex-wrap: wrap;
-  }
-  .hero-trust li {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    color: #374151;
-  }
-  .hero-trust li svg {
-    flex-shrink: 0;
-  }
-
-  /* Right Image Card Showcase */
-  .hero-v2-image-wrap {
-    position: relative;
-    border-radius: 28px;
-    overflow: hidden;
-    height: 520px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.07);
-    background: #EBEAE5;
-  }
-  .hero-v2-image-wrap img {
-    width: 100%; height: 100%; object-fit: cover;
-    transition: transform 8s cubic-bezier(0.25, 1, 0.5, 1);
-  }
-  .hero-v2-image-wrap:hover img,
-  .hero-v2-image-wrap.is-visible img {
-    transform: scale(1.04);
-  }
-
-  /* Floating Badge Top Right */
-  .hero-badge-float {
-    position: absolute; top: 20px; right: 20px;
-    background: #F5A623; color: #ffffff;
-    font-size: 0.78rem; font-weight: 700;
-    padding: 10px 18px; border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(245,166,35,0.35);
-    display: flex; align-items: center; gap: 6px;
-    z-index: 2;
-  }
-
-  /* Floating Stat Card Bottom Left — version compacte (espacement réduit) */
-  .hero-card-float {
-    position: absolute; bottom: 14px; left: 14px;
-    background: #ffffff;
-    border-radius: 14px;
-    padding: 11px 14px;
-    width: 186px;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.12);
-    z-index: 2;
-  }
-  .hero-card-float-num {
-    font-size: 1.75rem; font-weight: 800; color: #111827; line-height: 1;
-    letter-spacing: -0.03em;
-  }
-  .hero-card-float-desc {
-    font-size: 0.68rem; color: #6B7280; font-weight: 500;
-    margin: 3px 0 7px 0; line-height: 1.25;
-  }
-  .hero-card-float-bar {
-    height: 4px; background: #F3F4F6; border-radius: 10px; overflow: hidden;
-  }
-  .hero-card-float-bar-fill {
-    height: 100%; width: 0; background: #F5A623; border-radius: 10px;
-    transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
-  }
-  .hero-v2-image-wrap.is-visible .hero-card-float-bar-fill,
-  .reveal.is-visible .hero-card-float-bar-fill {
-    width: 75%;
-  }
-
-  /* ================================================================
-     LOGOS STRIP SECTION (Image 2 Mockup)
-  ================================================================ */
-  .logos-strip {
-    padding: 36px 0;
-    background: #FAF9F6;
-    border-top: 1px solid #EBEAE5;
-    border-bottom: 1px solid #EBEAE5;
-  }
-  .logos-strip-inner {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 32px; flex-wrap: wrap;
-  }
-  .logos-strip-label {
-    font-size: 0.82rem; color: #6B7280; font-weight: 500;
-    max-width: 200px; line-height: 1.4;
-  }
-  .logos-grid {
-    display: flex; align-items: center; gap: 48px; flex-wrap: wrap;
-  }
-  .logo-item {
-    font-size: 1.1rem; font-weight: 800; color: #9CA3AF;
-    letter-spacing: 0.08em; text-transform: uppercase;
-  }
-
-  /* ================================================================
-     CABINET / ABOUT SECTION (Image 2 Mockup)
-  ================================================================ */
-  .cabinet-section {
-    padding: 100px 0; background: #FAF9F6;
-  }
-  .cabinet-grid {
-    display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
-    grid-template-areas:
-      "image head"
-      "image body";
-    gap: 0 64px;
-    align-items: center;
-  }
-  .cabinet-image-wrap { grid-area: image; min-width: 0; }
-  .cabinet-content-head { grid-area: head; min-width: 0; }
-  .cabinet-content-body { grid-area: body; min-width: 0; }
-  .cabinet-image-wrap {
-    position: relative;
-  }
-  .cabinet-image-wrap::before {
-    content: "";
-    position: absolute;
-    top: -14px;
-    left: -14px;
-    right: 14px;
-    bottom: 14px;
-    border: 2px solid #FCE8C3;
-    border-radius: 34px;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .cabinet-image-inner {
-    position: relative;
-    border-radius: 28px;
-    overflow: hidden;
-    height: 460px;
-    box-shadow: 0 20px 45px rgba(0,0,0,0.06);
-    background: #EBEAE5;
-    z-index: 1;
-  }
-  .cabinet-image-inner img { width: 100%; height: 100%; object-fit: cover; }
-  .cabinet-badge-float {
-    position: absolute; bottom: 20px; right: 20px;
-    background: #18181B; color: #ffffff;
-    border-radius: 16px; padding: 18px 24px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
-    border-left: 4px solid #F5A623;
-    z-index: 2;
-  }
-  .cabinet-badge-float-num { font-size: 2.2rem; font-weight: 800; line-height: 1; }
-  .cabinet-badge-float-text { font-size: 0.76rem; color: #9CA3AF; margin-top: 4px; font-weight: 500; }
-
-  .cabinet-content-head h2 {
-    font-size: clamp(2rem, 3.4vw, 2.6rem);
-    font-weight: 800; line-height: 1.18;
-    color: #111827; margin: 12px 0 20px 0;
-  }
-  .cabinet-content-head h2 em {
-    color: #F5A623;
-    font-style: italic;
-    font-weight: 800;
-  }
-  .cabinet-content-body .cabinet-lead {
-    font-size: 1.05rem;
-    color: #111827;
-    font-weight: 500;
-    line-height: 1.7;
-    margin-bottom: 16px;
-  }
-  .cabinet-content-body p {
-    font-size: 0.98rem; color: #4B5563; line-height: 1.65; margin-bottom: 16px;
-  }
-  /* Cartes d'autorité du cabinet (4 piliers) */
-  .cabinet-authority-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
-    margin-top: 26px;
-  }
-  .cabinet-authority-card {
-    background: #FFFFFF;
-    border: 1px solid #EBEAE5;
-    border-radius: 16px;
-    padding: 18px;
-    display: flex; gap: 14px; align-items: flex-start;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-  }
-  .cabinet-authority-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 30px rgba(245, 166, 35, 0.12);
-    border-color: #FCE8C3;
-  }
-  .cabinet-authority-icon {
-    width: 42px; height: 42px; border-radius: 12px;
-    background: #FFF5E3; color: #F5A623;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-  .cabinet-authority-card h3 { font-size: 0.95rem; font-weight: 800; color: #111827; margin-bottom: 4px; line-height: 1.3; }
-  .cabinet-authority-card p { font-size: 0.82rem; color: #6B7280; line-height: 1.5; margin: 0; }
-  .cabinet-checks-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px;
-    margin-top: 28px;
-  }
-  .cabinet-check-item {
-    display: flex; align-items: flex-start; gap: 10px;
-    font-size: 0.88rem; font-weight: 600; color: #111827;
-  }
-  .check-icon-circle {
-    width: 20px; height: 20px; border-radius: 50%;
-    background: #FCE8C3; color: #F5A623;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0; font-size: 0.72rem; font-weight: 800; margin-top: 2px;
-  }
-
-  /* Section Pourquoi faire intervenir MIRAJ (Section 3) */
-  .why-wrap {
-    margin-top: 96px;
-    padding-top: 72px;
-    border-top: 1px solid #EBEAE5;
-  }
-  .why-header {
-    text-align: center;
-    max-width: 680px;
-    margin: 0 auto 56px auto;
-  }
-  .why-header h3 {
-    font-size: clamp(1.8rem, 3vw, 2.4rem);
-    font-weight: 800;
-    color: #111827;
-    margin-bottom: 14px;
-    letter-spacing: -0.02em;
-  }
-  .why-header h3 em {
-    font-style: italic;
-    color: #F5A623;
-  }
-  .why-header-intro {
-    font-size: 1rem;
-    color: #4B5563;
-    line-height: 1.65;
-  }
-  .why-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-  }
-  .why-card {
-    background: #ffffff;
-    border: 1px solid #EBEAE5;
-    border-radius: 20px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-  }
-  .why-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 45px rgba(245, 166, 35, 0.16);
-    border-color: #FCE8C3;
-  }
-  .why-img-wrap {
-    position: relative;
-    height: 200px;
-    overflow: hidden;
-  }
-  .why-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .why-card:hover .why-img-wrap img {
-    transform: scale(1.06);
-  }
-  .why-img-gradient {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, transparent 40%, rgba(15, 20, 28, 0.65) 100%);
-    pointer-events: none;
-  }
-  .why-icon-badge {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #F5A623 0%, #D48E1A 100%);
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: -28px;
-    margin-left: 24px;
-    border: 3px solid #ffffff;
-    box-shadow: 0 6px 16px rgba(245, 166, 35, 0.3);
-    position: relative;
-    z-index: 2;
-    flex-shrink: 0;
-  }
-  .why-card-body {
-    padding: 16px 26px 30px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-  }
-  .why-card-body h4 {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: #111827;
-    margin-bottom: 12px;
-    position: relative;
-    padding-bottom: 12px;
-  }
-  .why-card-body h4::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 36px;
-    height: 3px;
-    border-radius: 2px;
-    background: #F5A623;
-    transition: width 0.3s ease;
-  }
-  .why-card:hover .why-card-body h4::after {
-    width: 64px;
-  }
-  .why-card-list {
-    list-style: none;
-    margin: 12px 0 0 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .why-card-list li {
-    position: relative;
-    padding-left: 32px;
-    font-size: 0.92rem;
-    color: #4B5563;
-    line-height: 1.55;
-  }
-  .why-card-list li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 2px;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #FFF5E3 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%23F5A623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>') center/11px no-repeat;
-    flex-shrink: 0;
-  }
-  .why-card-list li strong {
-    color: #111827;
-  }
-
-  /* ================================================================
-     EXPERTISES SECTION (Fond grège #F4F3EF, onglets en tuiles)
-  ================================================================ */
-  .expertises-section {
-    padding: 100px 0;
-    background: #F4F3EF;
-  }
-  .expertises-header {
-    display: flex; justify-content: space-between; align-items: flex-end;
-    margin-bottom: 20px; flex-wrap: wrap; gap: 24px;
-  }
-  .expertises-header h2 {
-    font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 800; color: #111827;
-  }
-  .expertises-sub {
-    font-size: 1.05rem;
-    color: #4B5563;
-    margin-top: 10px;
-    max-width: 620px;
-    line-height: 1.6;
-  }
-  .expertises-header-link {
-    font-size: 0.9rem; font-weight: 600; color: #111827; text-decoration: none;
-    display: inline-flex; align-items: center; gap: 4px; transition: color 0.18s;
-  }
-  .expertises-header-link:hover { color: #F5A623; }
-
-  /* Tuiles 4 colonnes pour les onglets */
-  .domain-tabs {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-top: 36px;
-    margin-bottom: 34px;
-  }
-  .tab-btn {
-    position: relative;
-    background: #ffffff;
-    border: 1px solid #EBEAE5;
-    border-radius: 16px;
-    padding: 18px 20px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    cursor: pointer;
-    text-align: left;
-    font-family: inherit;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  }
-  .tab-btn:hover {
-    border-color: #F5A623;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(245, 166, 35, 0.12);
-  }
-  .tab-btn .tab-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: #FFF5E3;
-    color: #F5A623;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: all 0.25s ease;
-  }
-  .tab-btn .tab-text {
-    display: flex;
-    flex-direction: column;
-  }
-  .tab-btn .tab-num {
-    font-size: 0.76rem;
-    font-weight: 800;
-    color: #9CA3AF;
-    letter-spacing: 0.08em;
-    margin-bottom: 2px;
-    transition: color 0.25s ease;
-  }
-  .tab-btn .tab-title {
-    font-size: 0.94rem;
-    font-weight: 700;
-    color: #111827;
-    line-height: 1.3;
-    transition: color 0.25s ease;
-  }
-  .tab-btn.active {
-    background: #0F141C;
-    border-color: #0F141C;
-    color: #ffffff;
-    box-shadow: 0 12px 30px rgba(15, 20, 28, 0.2);
-  }
-  .tab-btn.active .tab-icon {
-    background: #F5A623;
-    color: #ffffff;
-  }
-  .tab-btn.active .tab-num {
-    color: #F5A623;
-  }
-  .tab-btn.active .tab-title {
-    color: #ffffff;
-  }
-  /* Petit losange noir pointant vers la carte en dessous */
-  .tab-btn.active::after {
-    content: "";
-    position: absolute;
-    bottom: -8px;
-    left: 50%;
-    transform: translateX(-50%) rotate(45deg);
-    width: 16px;
-    height: 16px;
-    background: #0F141C;
-    z-index: 3;
-  }
-
-  .tab-panel { display: none; }
-  .tab-panel.active {
-    display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center;
-    background: #fff; border: 1px solid #EBEAE5; border-radius: 26px; padding: 44px;
-    box-shadow: 0 20px 45px rgba(15,23,42,.05); animation: panel-in .45s ease;
-  }
-  @keyframes panel-in { from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;} }
-  .domain-num { font-size: .82rem; font-weight: 700; color: #F5A623; letter-spacing: .08em; display: block; margin-bottom: 12px; }
-  .domain-text h3 {
-    font-size: 1.5rem; font-weight: 800; color: #111827; margin-bottom: 14px; line-height: 1.25;
-    position: relative; padding-bottom: 14px;
-  }
-  /* Trait orange 44px sous le h3 */
-  .domain-text h3::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 44px;
-    height: 3px;
-    border-radius: 2px;
-    background: #F5A623;
-  }
-  .domain-text p { font-size: .96rem; color: #4B5563; line-height: 1.7; }
-
-  /* Check-list orange dans les panneaux */
-  .domain-list {
-    list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-direction: column; gap: 14px;
-  }
-  .domain-list li {
-    position: relative; padding-left: 32px; font-size: .93rem; color: #4B5563; line-height: 1.65;
-  }
-  .domain-list li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 3px;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #FFF5E3 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%23F5A623" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>') center/11px no-repeat;
-    flex-shrink: 0;
-  }
-  .domain-list li strong { color: #111827; }
-  .domain-visual { border-radius: 20px; overflow: hidden; height: 360px; background: #FAF9F6; }
-  .domain-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-  .tab-panel.active:hover .domain-visual img { transform: scale(1.04); }
-
-  /* ================================================================
-     DARK RESULTS SECTION (Bande sombre #0F141C, halo orange)
-  ================================================================ */
-  .results-dark-section {
-    background: radial-gradient(circle at 20% 30%, rgba(245, 166, 35, 0.12) 0%, transparent 60%), #0F141C;
-    color: #ffffff;
-    padding: 100px 0;
-    position: relative;
-    overflow: hidden;
-  }
-  .results-dark-section h2 {
-    font-size: clamp(2.2rem, 3.6vw, 2.8rem); font-weight: 800; color: #ffffff;
-    margin: 12px 0 14px 0;
-  }
-  .results-sub {
-    font-size: 1.05rem;
-    color: rgba(255, 255, 255, 0.72);
-    max-width: 620px;
-    margin: 0 0 48px 0;
-    line-height: 1.6;
-  }
-  .stats-grid-4 {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
-    border-top: 1px solid rgba(255,255,255,0.12);
-    padding-top: 32px;
-  }
-  .stat-col-v2 {
-    display: flex;
-    flex-direction: column;
-    padding-left: 20px;
-    border-left: 2px solid rgba(255, 255, 255, 0.15);
-    transition: border-color 0.25s ease, transform 0.25s ease;
-  }
-  .stat-col-v2:hover {
-    border-left-color: #F5A623;
-    transform: translateX(4px);
-  }
-  .stat-col-v2-num {
-    font-size: clamp(2.8rem, 4vw, 3.6rem); font-weight: 900; color: #F5A623;
-    line-height: 1; letter-spacing: -0.03em; margin-bottom: 8px;
-  }
-  .stat-col-v2-label {
-    font-size: 0.85rem; color: rgba(255,255,255,0.65); font-weight: 500;
-  }
-
-  /* Aging Chart Grid */
-  .aging-grid {
-    display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px;
-    align-items: center;
-  }
-  .aging-text h3 {
-    font-size: 1.45rem; font-weight: 800; color: #ffffff; margin-bottom: 14px;
-  }
-  .aging-text p {
-    font-size: 0.94rem; color: rgba(255,255,255,0.7); line-height: 1.65; max-width: 420px;
-  }
-  .aging-bars-wrap {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
-    align-items: flex-end; height: 180px; padding-top: 20px;
-  }
-  .aging-bar-col {
-    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%;
-  }
-  .aging-bar-fill {
-    width: 100%; border-radius: 8px; height: 0; transition: height 1s cubic-bezier(.2,.8,.2,1);
-  }
-  .aging-bar-fill.visible { height: var(--h); }
-  .aging-bar-fill.green {
-    background: linear-gradient(180deg, #F5A623 0%, #D48E1A 100%);
-  }
-  .aging-bar-fill.red {
-    background: linear-gradient(180deg, #EF4444 0%, #DC2626 100%);
-  }
-  .aging-bar-val {
-    font-size: 0.95rem; font-weight: 800; color: #ffffff; margin-top: 10px;
-  }
-  .aging-bar-time {
-    font-size: 0.72rem; color: rgba(255,255,255,0.5); margin-top: 2px; white-space: nowrap;
-  }
-
-  /* ================================================================
-     GARANTIES SECTION (Fond blanc, cartes #FAF9F6 avec icônes)
-  ================================================================ */
-  .methode-section {
-    padding: 100px 0; background: #ffffff;
-    border-top: 1px solid #EBEAE5;
-  }
-  .methode-title {
-    font-size: clamp(2.2rem, 3.6vw, 2.8rem); font-weight: 800; color: #111827;
-    margin: 12px 0 56px 0; line-height: 1.15;
-  }
-  .methode-grid-6 {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
-  }
-  .methode-card {
-    background: #FAF9F6;
-    border: 1px solid #EBEAE5;
-    border-top: 3px solid #EBEAE5;
-    border-radius: 20px;
-    padding: 30px 26px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-top-color 0.3s ease;
-    display: flex;
-    flex-direction: column;
-  }
-  .methode-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
-    border-top-color: #F5A623;
-  }
-  .methode-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-  }
-  .methode-icon-wrap {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    background: #FFF5E3;
-    color: #F5A623;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
-  }
-  .methode-card:hover .methode-icon-wrap {
-    background: #F5A623;
-    color: #ffffff;
-    transform: scale(1.05);
-  }
-  .methode-num {
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: #D1D5DB;
-    line-height: 1;
-    transition: color 0.25s ease, transform 0.25s ease;
-  }
-  .methode-card:hover .methode-num {
-    color: #F5A623;
-    transform: translateX(2px);
-  }
-  .methode-card h3 {
-    font-size: 1.18rem; font-weight: 800; color: #111827; margin-bottom: 10px; line-height: 1.3;
-  }
-  .methode-card p {
-    font-size: 0.92rem; color: #4B5563; line-height: 1.6; margin: 0;
-  }
-
-  /* ================================================================
-     SIMULATOR SECTION (Fond grège #F4F3EF)
-  ================================================================ */
-  .simulator-section {
-    padding: 100px 0; background: #F4F3EF;
-  }
-  .simulator-grid {
-    display: grid; grid-template-columns: 1fr 480px; gap: 64px;
-    align-items: center;
-  }
-  .simulator-content h2 {
-    font-size: clamp(2rem, 3.4vw, 2.6rem); font-weight: 800; color: #111827;
-    margin: 12px 0 20px 0; line-height: 1.18;
-  }
-  .simulator-content p {
-    font-size: 0.96rem; color: #4B5563; line-height: 1.65; margin-bottom: 24px; max-width: 500px;
-  }
-
-  .simulator-card {
-    background: #ffffff;
-    border: 1px solid #EBEAE5;
-    border-radius: 24px;
-    padding: 32px 32px 0;
-    box-shadow: 0 16px 40px rgba(0,0,0,0.06);
-    position: relative;
-    overflow: hidden;
-  }
-  .sim-badge-tag {
-    display: inline-block;
-    background: #F5A623;
-    color: #ffffff;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    padding: 4px 10px;
-    border-radius: 6px;
-    margin-bottom: 20px;
-  }
-  .sim-field { margin-bottom: 24px; }
-  .sim-field-label {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 0.82rem; font-weight: 600; color: #4B5563; margin-bottom: 10px;
-  }
-  .sim-field-val {
-    font-size: 0.95rem; font-weight: 800; color: #111827;
-  }
-  .sim-slider {
-    width: 100%; height: 6px; background: #E5E7EB; border-radius: 10px;
-    outline: none; -webkit-appearance: none; appearance: none;
-  }
-  .sim-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #F5A623;
-    border: 3px solid #ffffff;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    cursor: pointer;
-  }
-  .sim-slider::-moz-range-thumb {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #F5A623;
-    border: 3px solid #ffffff;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    cursor: pointer;
-  }
-  .sim-output-box {
-    background: #FAF9F6;
-    margin: 28px -32px 0 -32px;
-    padding: 24px 32px 32px;
-    border-top: 1px solid #EBEAE5;
-  }
-  .sim-output-label {
-    font-size: 0.78rem; color: #6B7280; font-weight: 500; margin-bottom: 6px;
-  }
-  .sim-output-num {
-    font-size: 2.8rem; font-weight: 900; color: #F5A623; line-height: 1;
-    letter-spacing: -0.03em; margin-bottom: 24px;
-  }
-  .sim-output-num span { font-size: 1.2rem; font-weight: 700; }
-
-  /* ================================================================
-     PHILOSOPHIE QUOTE BANNER (#18181B avec halo orange bas)
-  ================================================================ */
-  .quote-banner-section {
-    padding: 90px 0;
-    background: radial-gradient(circle at 50% 120%, rgba(245, 166, 35, 0.16) 0%, transparent 60%), #0F141C;
-    color: #ffffff;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .quote-banner-inner {
-    max-width: 840px; margin: 0 auto; display: flex; flex-direction: column;
-    align-items: center; gap: 24px;
-  }
-  .quote-icon-svg {
-    width: 44px; height: 44px; color: #F5A623;
-  }
-  .quote-banner-inner blockquote {
-    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
-    font-weight: 500; font-style: italic; line-height: 1.45;
-    margin: 0; color: #ffffff;
-  }
-  /* Signature institutionnelle encadrée de filets dorés */
-  .philo-signature {
-    display: flex; align-items: center; justify-content: center;
-    gap: 18px; width: 100%;
-  }
-  .philo-signature-line {
-    height: 1px; width: 72px;
-    background: linear-gradient(90deg, transparent, #F5A623);
-    flex-shrink: 0;
-  }
-  .philo-signature-line--right {
-    background: linear-gradient(90deg, #F5A623, transparent);
-  }
-  .philo-signature-text {
-    color: #F5A623; font-weight: 800; font-size: 0.82rem;
-    letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
-  }
-
-  /* ================================================================
-     RESSOURCES SECTION (Fond blanc, couverture PDF 4:3 stylisée)
-  ================================================================ */
-  .ressources-section {
-    padding: 100px 0;
-    background: #ffffff;
-  }
-  .ressources-header {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: center;
-    margin-bottom: 56px;
-  }
-  .ressources-header-left h2 {
-    font-size: clamp(2.2rem, 3.6vw, 2.8rem);
-    font-weight: 800;
-    color: #111827;
-    margin-top: 10px;
-    line-height: 1.15;
-  }
-  .ressources-header-right p {
-    font-size: 1rem;
-    color: #4B5563;
-    line-height: 1.6;
-    margin-bottom: 18px;
-  }
-  .ressources-checklist {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 18px;
-  }
-  .ressources-checklist li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #111827;
-  }
-
-  .ressources-grid-v3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-  }
-  .guide-card-v3 {
-    background: #ffffff;
-    border: 1px solid #EBEAE5;
-    border-radius: 20px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-  }
-  .guide-card-v3:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
-    border-color: #FCE8C3;
-  }
-  .guide-cover-wrap {
-    padding: 24px 24px 0;
-    perspective: 600px;
-  }
-  .guide-cover {
-    position: relative;
-    min-height: 250px;
-    background: radial-gradient(circle at 85% 15%, rgba(245, 166, 35, 0.25) 0%, transparent 60%), linear-gradient(145deg, #1F2530 0%, #0F141C 100%);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 10px 25px rgba(15, 20, 28, 0.3);
-    display: flex;
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .guide-card-v3:hover .guide-cover {
-    transform: rotate(-1deg) scale(1.02);
-  }
-  .guide-spine {
-    width: 10px;
-    background: #F5A623;
-    flex-shrink: 0;
-  }
-  .guide-cover-inner {
-    flex: 1;
-    padding: 16px 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .guide-cover-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-  .guide-cover-num {
-    font-size: 1.6rem;
-    font-weight: 900;
-    color: #F5A623;
-    line-height: 1;
-  }
-  .guide-cover-brand {
-    text-align: right;
-    line-height: 1.15;
-  }
-  .guide-cover-brand .brand-m {
-    font-size: 0.85rem;
-    font-weight: 800;
-    color: #ffffff;
-    letter-spacing: 0.08em;
-    display: block;
-  }
-  .guide-cover-brand .brand-sub {
-    font-size: 0.65rem;
-    font-weight: 600;
-    color: #7A8895;
-    letter-spacing: 0.04em;
-  }
-  .guide-cover-bottom {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .guide-cover-tag {
-    align-self: flex-start;
-    background: #F5A623;
-    color: #ffffff;
-    font-size: 0.68rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 3px 8px;
-    border-radius: 4px;
-  }
-  .guide-cover-title {
-    color: #ffffff;
-    font-size: 1.02rem;
-    font-weight: 700;
-    line-height: 1.25;
-  }
-  .guide-cover-desc {
-    color: rgba(255, 255, 255, 0.72);
-    font-size: 0.78rem;
-    line-height: 1.5;
-    margin: 0;
-  }
-  .guide-card-body {
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-  .guide-card-body h3 {
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: #111827;
-    margin-bottom: 8px;
-  }
-  .guide-card-footer {
-    margin-top: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .guide-btn-dl {
-    width: 100%;
-    padding: 6px 6px 6px 20px;
-    background: #ffffff;
-    color: #111827;
-    border: 1.5px solid #EBEAE5;
-    border-radius: 50px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    font-family: inherit;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    cursor: pointer;
-    transition: border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
-  }
-  .guide-btn-dl:hover {
-    border-color: #F5A623;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-  }
-  .guide-btn-dl .arrow-orange {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: #F5A623;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: transform 0.25s ease, background 0.25s ease;
-    box-shadow: 0 4px 12px rgba(245,166,35,0.3);
-  }
-  .guide-btn-dl:hover .arrow-orange {
-    transform: translateX(4px) rotate(-10deg);
-    background: #111827;
-  }
-  .guide-meta-sub {
-    font-size: 0.76rem;
-    color: #9CA3AF;
-    text-align: center;
-    font-weight: 500;
-  }
-
-  /* ================================================================
-     FAQ SECTION (Fond grège #F4F3EF, détails cartes blanches)
-  ================================================================ */
-  .faq-section-v2 {
-    padding: 100px 0; background: #F4F3EF;
-  }
-  .faq-grid-v2 {
-    display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 64px; align-items: start;
-  }
-  .faq-left h2 {
-    font-size: clamp(2.2rem, 3.6vw, 2.8rem); font-weight: 800; color: #111827;
-    margin: 12px 0 16px 0; line-height: 1.16;
-  }
-  .faq-left p { font-size: 0.96rem; color: #4B5563; }
-  .faq-left a { color: #F5A623; font-weight: 700; text-decoration: underline; }
-
-  .faq-list-v2 { display: flex; flex-direction: column; gap: 12px; }
-  .faq-item-v2 {
-    background: #ffffff;
-    border: 1px solid #EBEAE5;
-    border-radius: 16px;
-    padding: 20px 24px;
-    transition: all 0.25s ease;
-  }
-  .faq-item-v2[open] {
-    border-color: #FCE8C3;
-    box-shadow: 0 12px 30px rgba(245, 166, 35, 0.1);
-  }
-  .faq-item-v2 summary {
-    list-style: none; font-size: 1.05rem; font-weight: 700; color: #111827;
-    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
-    gap: 16px; user-select: none;
-  }
-  .faq-item-v2 summary::-webkit-details-marker { display: none; }
-  .faq-icon-circle {
-    width: 32px; height: 32px; border-radius: 50%;
-    border: 1.5px solid #E5E7EB; color: #6B7280;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem; font-weight: 500; flex-shrink: 0; transition: all 0.2s ease;
-  }
-  .faq-item-v2[open] .faq-icon-circle {
-    background: #F5A623; border-color: #F5A623; color: #ffffff;
-  }
-  .faq-body-v2 {
-    font-size: 0.94rem; color: #4B5563; line-height: 1.65; margin-top: 14px;
-    padding-right: 20px;
-  }
-
-  /* ================================================================
-     CONTACT SECTION (Image 3 & 4 Mockup)
-  ================================================================ */
-  .contact-section-v2 {
-    padding: 100px 0; background: #FAF9F6;
-  }
-  .contact-card-v2 {
-    display: grid; grid-template-columns: 0.95fr 1.05fr;
-    border-radius: 28px; overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.06);
-    border: 1px solid #EBEAE5; background: #ffffff;
-  }
-  .contact-dark-side {
-    background: radial-gradient(circle at 80% 20%, rgba(245, 166, 35, 0.16) 0%, transparent 60%), #0F141C;
-    color: #ffffff; padding: 56px 48px;
-    display: flex; flex-direction: column; justify-content: space-between;
-    position: relative; overflow: hidden;
-  }
-  .contact-dark-side h2 {
-    font-size: clamp(2rem, 3vw, 2.4rem); font-weight: 800; color: #ffffff; line-height: 1.2;
-    margin-bottom: 20px;
-  }
-  .contact-dark-side p {
-    font-size: 0.96rem; color: rgba(255,255,255,0.7); line-height: 1.65; margin-bottom: 40px;
-  }
-  .contact-info-list { display: flex; flex-direction: column; gap: 24px; }
-  .contact-info-row { display: flex; align-items: flex-start; gap: 16px; }
-  .contact-info-icon {
-    width: 44px; height: 44px; border-radius: 12px;
-    background: rgba(245, 166, 35, 0.12);
-    display: flex; align-items: center; justify-content: center;
-    color: #F5A623; flex-shrink: 0;
-  }
-  .contact-info-text h4 {
-    font-size: 0.8rem; font-weight: 700; color: rgba(255,255,255,0.5);
-    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
-  }
-  .contact-info-text a, .contact-info-text span {
-    font-size: 0.96rem; font-weight: 600; color: #ffffff; text-decoration: none;
-  }
-  .contact-info-text a:hover { color: #F5A623; }
-  .contact-info-text .contact-fixe-inline {
-    display: block; margin-top: 3px; font-size: 0.9rem; font-weight: 600; color: rgba(255,255,255,0.85);
-  }
-  .contact-info-text .contact-fixe-inline:hover { color: #F5A623; }
-  .contact-dark-footer {
-    border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; margin-top: 48px;
-    display: flex; align-items: center; gap: 12px; font-size: 0.82rem; color: rgba(255,255,255,0.6);
-  }
-
-  .contact-light-side { padding: 56px 48px; }
-  .contact-form-v2 { display: flex; flex-direction: column; gap: 20px; }
-  .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .form-group-v2 { display: flex; flex-direction: column; gap: 6px; }
-  .form-group-v2 label {
-    font-size: 0.82rem; font-weight: 600; color: #4B5563;
-  }
-  .form-group-v2 input, .form-group-v2 select, .form-group-v2 textarea {
-    border: none; border-bottom: 1.5px solid #E5E7EB;
-    padding: 10px 0; font-size: 0.94rem; color: #111827; outline: none;
-    font-family: inherit; background: transparent; transition: border-color 0.2s;
-  }
-  .form-group-v2 input:focus, .form-group-v2 select:focus, .form-group-v2 textarea:focus {
-    border-bottom-color: #F5A623;
-  }
-  .form-group-v2 textarea { resize: vertical; min-height: 80px; }
-  .form-checkbox-v2 {
-    display: flex; align-items: flex-start; gap: 10px; font-size: 0.78rem; color: #6B7280;
-  }
-  .form-checkbox-v2 input { margin-top: 3px; accent-color: #F5A623; }
-
-  /* Carte Google Maps intégrée (sous la carte contact) */
-  .contact-info-text .contact-map-inline {
-    display: inline-block; margin-top: 4px; font-size: 0.82rem; font-weight: 700; color: #F5A623;
-  }
-  .contact-info-text .contact-map-inline:hover { text-decoration: underline; }
-  .contact-map-wrap {
-    margin-top: 28px; border-radius: 24px; overflow: hidden;
-    border: 1px solid #EBEAE5; box-shadow: 0 20px 50px rgba(0,0,0,0.06);
-    background: #ffffff;
-  }
-  .contact-map-wrap iframe {
-    display: block; width: 100%; height: 380px; border: 0;
-  }
-  .contact-map-wrap--small iframe { height: 200px; }
-  .contact-map-bar {
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 14px; padding: 18px 24px;
-  }
-  .contact-map-bar-address {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 0.92rem; font-weight: 600; color: #111827;
-  }
-  .contact-map-bar-address svg { color: #F5A623; flex-shrink: 0; }
-  .contact-map-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .contact-map-btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 10px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
-    text-decoration: none; transition: all 0.2s ease;
-  }
-  .contact-map-btn--gold { background: #F5A623; color: #111827; }
-  .contact-map-btn--gold:hover { background: #dd9418; transform: translateY(-1px); }
-  .contact-map-btn--ghost { background: #ffffff; color: #111827; border: 1.5px solid #E5E7EB; }
-  .contact-map-btn--ghost:hover { border-color: #F5A623; color: #F5A623; }
-  .contact-map-btn--small { padding: 6px 12px; font-size: 0.75rem; }
-  .contact-map-btn--small svg { width: 13px; height: 13px; }
-  @media (max-width: 640px) {
-    .contact-map-wrap iframe { height: 300px; }
-    .contact-map-bar { padding: 16px; }
-  }
-
-  /* ================================================================
-     FOOTER SECTION (Fond blanc, liens hover orange + padding-left)
-  ================================================================ */
-  footer.footer-v2 {
-    padding: 80px 0 40px; background: #ffffff;
-    border-top: 1px solid #EBEAE5;
-  }
-  .footer-v2-grid {
-    display: grid; grid-template-columns: 1.3fr 0.7fr 0.9fr 1.1fr; gap: 40px; margin-bottom: 48px;
-  }
-  .footer-hours { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-  .footer-hours li { display: flex; justify-content: space-between; gap: 12px; font-size: 0.86rem; color: #6B7280; }
-  .footer-hours li strong { color: #111827; font-weight: 600; }
-  .footer-social { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
-  .footer-social a { width: 38px; height: 38px; border-radius: 50%; background: #FAF9F6; border: 1px solid #EBEAE5; display: flex; align-items: center; justify-content: center; color: #4B5563; text-decoration: none; transition: all 0.2s ease; }
-  .footer-social a:hover { background: #F5A623; border-color: #F5A623; color: #ffffff; transform: translateY(-2px); }
-  .footer-map-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 0.84rem; font-weight: 600; color: #F5A623; text-decoration: none; }
-  .footer-map-link:hover { text-decoration: underline; }
-  @media(max-width: 1100px){ .footer-v2-grid { grid-template-columns: 1fr 1fr; } }
-  @media(max-width: 600px){ .footer-v2-grid { grid-template-columns: 1fr; } }
-  .footer-v2-brand {
-    display: inline-block; text-decoration: none; margin-bottom: 16px;
-  }
-  .footer-logo {
-    height: 84px; width: auto; display: block; margin-bottom: 20px;
-  }
-  .footer-v2 p {
-    font-size: 0.88rem; color: #6B7280; line-height: 1.6; max-width: 340px;
-  }
-  .footer-v2 h4 {
-    font-size: 0.88rem; font-weight: 700; color: #111827; margin-bottom: 16px;
-  }
-  .footer-v2 ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-  .footer-v2 ul li a, .footer-v2 ul li {
-    font-size: 0.88rem; color: #6B7280; text-decoration: none;
-  }
-  .footer-v2 ul li a {
-    transition: color 0.18s ease, padding-left 0.18s ease;
-    display: inline-block;
-  }
-  .footer-v2 ul li a:hover {
-    color: #F5A623;
-    padding-left: 4px;
-  }
-
-  /* ================================================================
-     MODALE TÉLÉCHARGEMENT
-  ================================================================ */
-  .modal-backdrop{ position:fixed; inset:0; background:rgba(15,23,42,.6); backdrop-filter:blur(4px); z-index:300; display:none; align-items:center; justify-content:center; padding:20px; animation:modal-fade .2s ease; }
-  .modal-backdrop.is-open{ display:flex; }
-  @keyframes modal-fade{ from{opacity:0;} to{opacity:1;} }
-  .modal{ background:#fff; border-radius:24px; padding:36px; max-width:520px; width:100%; box-shadow:0 30px 60px rgba(0,0,0,.2); position:relative; }
-  .modal-close{ position:absolute; top:20px; right:20px; background:none; border:none; font-size:1.3rem; color:#6B7280; cursor:pointer; padding:6px; line-height:1; }
-  .modal h3{ font-size:1.5rem; font-weight:800; color:#111827; margin-bottom:6px; }
-  .modal-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-  .modal-field{ display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
-  .modal-field label{ font-size:.8rem; font-weight:600; color:#4B5563; }
-  .modal-field input, .modal-field select{ border:1px solid #D1D5DB; border-radius:10px; padding:10px 14px; font-size:.9rem; font-family:inherit; outline:none; transition:border-color .2s; }
-  .modal-field input:focus, .modal-field select:focus{ border-color:#F5A623; }
-  .modal-field input.error, .modal-field select.error{ border-color:#EF4444; }
-  .modal-submit{ width:100%; background:#18181B; color:#fff; border:none; border-radius:12px; padding:14px; font-size:.95rem; font-weight:700; cursor:pointer; font-family:inherit; transition:background .2s; margin-top:8px; }
-  .modal-submit:hover{ background:#F5A623; }
-  .modal-submit.success{ background:#F5A623; }
-
-  /* ================================================================
-     WHATSAPP (bouton flottant, pastilles CTA, liens)
-  ================================================================ */
-  :root { --wa-green: #25D366; --wa-green-dark: #1EBE5A; --wa-green-deep: #128C7E; }
-
-  .wa-float {
-    position: fixed; right: 26px; bottom: 26px; z-index: 200;
-    width: 62px; height: 62px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--wa-green); color: #ffffff;
-    padding: 0;
-    text-decoration: none;
-    box-shadow: 0 12px 28px rgba(37, 211, 102, 0.35);
-    transition: background 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
-  }
-  .wa-float:hover {
-    background: var(--wa-green-dark); color: #ffffff;
-    transform: translateY(-3px);
-    box-shadow: 0 16px 34px rgba(37, 211, 102, 0.45);
-  }
-  .wa-float__icon {
-    position: relative; width: 100%; height: 100%; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .wa-float__icon svg { width: 32px; height: 32px; display: block; position: relative; z-index: 1; }
-  .wa-float__pulse {
-    position: absolute; inset: 0; border-radius: 50%;
-    background: var(--wa-green);
-    animation: wa-pulse 2.6s ease-out infinite;
-  }
-  @keyframes wa-pulse {
-    0%   { transform: scale(1);   opacity: 0.55; }
-    70%  { transform: scale(1.75); opacity: 0; }
-    100% { transform: scale(1.75); opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) { .wa-float__pulse { animation: none; opacity: 0; } }
-
-  /* Pastille verte (boutons CTA) */
-  .wa-pill {
-    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-    background: var(--wa-green); color: #ffffff;
-    font-size: 0.88rem; font-weight: 700;
-    padding: 12px 22px; border-radius: 50px; text-decoration: none;
-    border: none; cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    white-space: nowrap;
-  }
-  .wa-pill:hover {
-    background: var(--wa-green-dark); color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(37, 211, 102, 0.35);
-  }
-  .wa-pill svg { width: 17px; height: 17px; flex-shrink: 0; }
-  .wa-pill--dark { background: rgba(37, 211, 102, 0.14); color: #4ADE80; border: 1.5px solid rgba(37, 211, 102, 0.35); }
-  .wa-pill--dark:hover { background: var(--wa-green); color: #ffffff; border-color: var(--wa-green); }
-
-  /* Lien discret (sous le formulaire de contact) */
-  .wa-inline-link {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    margin-top: 18px; font-size: 0.84rem; font-weight: 600; color: #4B5563;
-    text-decoration: none; transition: color 0.18s ease;
-  }
-  .wa-inline-link:hover { color: var(--wa-green-deep); }
-  .wa-inline-link svg { width: 16px; height: 16px; color: var(--wa-green); flex-shrink: 0; }
-
-  /* Icône WhatsApp dans la colonne sombre de contact */
-  .contact-info-icon--wa { background: rgba(37, 211, 102, 0.16); color: var(--wa-green); }
-  .contact-wa-cta { margin-top: 28px; }
-
-  /* Pied de page */
-  .footer-wa-prefix { color: #F5A623; font-weight: 700; }
-  .footer-wa-item { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .footer-wa-item svg { width: 16px; height: 16px; color: var(--wa-green); flex-shrink: 0; }
-
-  /* ================================================================
-     STICKY MOBILE ACTION BAR
-  ================================================================ */
-  .mobile-sticky-bar {
-    display: none; position: fixed; bottom: 0; left: 0; right: 0;
-    background: #ffffff; border-top: 1px solid #EBEAE5;
-    padding: 10px 14px; z-index: 150;
-    box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
-    gap: 8px;
-  }
-  .mobile-sticky-btn {
-    flex: 1; padding: 12px 8px; border-radius: 50px; text-align: center;
-    font-size: 0.82rem; font-weight: 700; text-decoration: none;
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    white-space: nowrap;
-  }
-  .mobile-sticky-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
-  .mobile-sticky-call { background: #FAF9F6; color: #111827; border: 1.5px solid #E4E4E7; }
-  .mobile-sticky-wa { background: var(--wa-green); color: #ffffff; }
-  .mobile-sticky-quote { background: #18181B; color: #ffffff; }
-
-  /* ================================================================
-     ANIMATIONS REVEAL & LOGOS STRIP
-  ================================================================ */
-  .reveal{opacity:0; transform:translateY(26px); transition:opacity .7s ease var(--d,0s), transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s);}
-  .reveal--left{transform:translateX(-30px);} .reveal--right{transform:translateX(30px);}
-  .reveal.is-visible{opacity:1; transform:none;}
-  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none;} }
-
-  .hero-v2 h1 em { font-style: italic; color: #F5A623; font-weight: 400; }
-  h2 em { font-style: italic; color: #F5A623; }
-
-  .logos-strip .logos-strip-label{ max-width:none; text-align:center; font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#F5A623; margin-bottom:22px; }
-  .logos-marquee{ overflow:hidden; position:relative; -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
-  .logos-track{ display:flex; width:max-content; animation:logos-scroll 38s linear infinite; }
-  .logos-marquee:hover .logos-track{ animation-play-state:paused; }
-  .logos-track .logo-item{ display:flex; align-items:center; justify-content:center; height:72px; min-width:180px; margin-right:56px; padding:10px 22px; border:1px solid #EBEAE5; border-radius:14px; background:#fff; transition:border-color .3s, box-shadow .3s, transform .3s; }
-  .logos-track .logo-item img{ max-height:44px; max-width:140px; width:auto; height:auto; object-fit:contain; filter:grayscale(1); opacity:.65; transition:filter .3s ease, opacity .3s ease, transform .3s ease; }
-  .logos-track .logo-item:hover{ border-color:#F5A623; box-shadow:0 8px 20px rgba(245,166,35,.12); transform:translateY(-2px); }
-  .logos-track .logo-item:hover img{ filter:grayscale(0); opacity:1; transform:scale(1.04); }
-  @keyframes logos-scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
-  @media (prefers-reduced-motion: reduce){ .logos-track{ animation:none; flex-wrap:wrap; width:auto; } .logos-track .logo-item img{ filter:none; opacity:1; } }
-
-  .faq-image-wrap{ margin-top:32px; border-radius:24px; overflow:hidden; height:380px; box-shadow:0 20px 45px rgba(0,0,0,.06); }
-  .faq-image-wrap img{ width:100%; height:100%; object-fit:cover; }
-
-  /* ================================================================
-     RESPONSIVE BREAKPOINTS (320px to 960px)
-  ================================================================ */
-  @media(max-width: 960px) {
-    .menu-toggle { display: block; }
-    nav.primary-nav {
-      position: fixed; top: 80px; left: 0; right: 0; bottom: 0;
-      background: #FAF9F6;
-      flex-direction: column; align-items: flex-start;
-      padding: 32px 28px; gap: 28px;
-      transform: translateX(100%);
-      transition: transform 0.25s ease;
-      overflow-y: auto;
-    }
-    nav.primary-nav.open { transform: translateX(0); }
-    nav.primary-nav ul { flex-direction: column; align-items: flex-start; gap: 20px; width: 100%; }
-    nav.primary-nav ul li a { font-size: 1.05rem; font-weight: 600; }
-    .nav-cta-group { flex-direction: column; align-items: stretch; width: 100%; gap: 14px; margin-top: 12px; }
-    .nav-phone-num { font-size: 1.05rem; text-align: center; }
-    .btn-black-pill { justify-content: center; width: 100%; padding: 14px; }
-    .has-sub .sub-menu {
-      position: static; box-shadow: none; border: none; background: transparent;
-      min-width: 100%; padding: 10px 0 0 12px; display: none;
-    }
-    .has-sub.open .sub-menu { display: block; }
-
-    /* Hide 75% badge on mobile — desktop only */
-    .hero-card-float { display: none !important; }
-
-    /* Hero — ordre mobile : texte → photo → boutons */
-    .hero-v2 { padding: 44px 0 60px; }
-    .hero-v2-grid {
-      grid-template-columns: 1fr;
-      grid-template-areas:
-        "text"
-        "image"
-        "cta";
-      gap: 28px;
-    }
-    .hero-v2 h1 { font-size: clamp(2.1rem, 8vw, 2.8rem); margin-bottom: 18px; }
-    .hero-v2-sub { margin-bottom: 0; }
-    .hero-v2-image-wrap { height: 400px; }
-    .hero-v2-actions { flex-direction: column; width: 100%; align-items: stretch; }
-    .hero-v2-actions a { width: 100%; justify-content: center; }
-    .hero-reassurance { justify-content: center; text-align: center; }
-
-    /* Sections */
-    .logos-strip-inner { flex-direction: column; align-items: flex-start; gap: 20px; }
-    .logos-grid { gap: 24px 36px; }
-    .cabinet-section { padding: 60px 0; }
-    .cabinet-grid {
-      grid-template-columns: 1fr;
-      grid-template-areas:
-        "head"
-        "image"
-        "body";
-      gap: 28px;
-    }
-    .cabinet-content-head h2 { margin-bottom: 0; }
-    .cabinet-image-inner { height: 320px; border-radius: 20px; }
-    .cabinet-image-wrap::before { display: none; }
-    .cabinet-badge-float { padding: 14px 18px; bottom: 14px; right: 14px; }
-    .cabinet-badge-float-num { font-size: 1.8rem; }
-    .cabinet-checks-grid { grid-template-columns: 1fr; gap: 12px; }
-
-    .why-grid { grid-template-columns: 1fr; }
-
-    .expertises-section { padding: 60px 0; }
-    .domain-tabs { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .tab-panel.active { grid-template-columns: 1fr; padding: 26px 22px; gap: 26px; }
-    .domain-visual { height: 240px; order: -1; }
-
-    .results-dark-section { padding: 60px 0; }
-    .stats-grid-4 { grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .aging-grid { grid-template-columns: 1fr; gap: 32px; }
-    .aging-bars-wrap { height: 160px; }
-
-    .simulator-section { padding: 60px 0; }
-    .simulator-grid { grid-template-columns: 1fr; gap: 40px; }
-    .simulator-card { padding: 24px 24px 0; border-radius: 20px; }
-    .sim-output-box { margin: 24px -24px 0 -24px; padding: 20px 24px 24px; }
-    .sim-output-num { font-size: 2.2rem; }
-
-    .methode-section { padding: 60px 0; }
-    .methode-grid-6 { grid-template-columns: repeat(2, 1fr); }
-
-    .quote-banner-section { padding: 60px 0; }
-    .quote-banner-inner blockquote { font-size: 1.15rem; }
-
-    .ressources-section { padding: 60px 0; }
-    .ressources-header { grid-template-columns: 1fr; gap: 24px; }
-    .ressources-grid-v3 { grid-template-columns: 1fr; gap: 24px; }
-
-    .faq-section-v2 { padding: 60px 0; }
-    .faq-grid-v2 { grid-template-columns: 1fr; gap: 36px; }
-    .faq-image-wrap { height: 260px; }
-
-    .contact-section-v2 { padding: 60px 0; }
-    .contact-card-v2 { grid-template-columns: 1fr; border-radius: 20px; }
-    .contact-dark-side, .contact-light-side { padding: 36px 24px; }
-    .footer-v2-grid { grid-template-columns: 1fr; gap: 32px; }
-  }
-
-  @media(max-width: 600px) {
-    html, body { overflow-x: hidden; }
-    .container { padding: 0 18px; }
-    .nav-row { padding: 0 18px; height: 70px; }
-    header { height: 70px; }
-    .brand-logo { height: 44px; }
-    .stats-grid-4 { grid-template-columns: 1fr; gap: 22px; }
-    .stat-col-v2 { padding-left: 16px; }
-    .stat-col-v2-num { font-size: 2.6rem; }
-    .domain-tabs { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .tab-btn { padding: 12px 14px; gap: 10px; }
-    .tab-btn .tab-icon { width: 36px; height: 36px; border-radius: 10px; }
-    .tab-btn .tab-title { font-size: 0.82rem; }
-    .methode-grid-6 { grid-template-columns: 1fr; }
-    .cabinet-authority-grid { grid-template-columns: 1fr; }
-    .hero-v2 { padding: 28px 0 40px; }
-    .hero-v2 h1 { font-size: clamp(2rem, 8.5vw, 2.6rem); line-height: 1.05; }
-    .hero-v2-sub { font-size: 0.96rem; }
-    .hero-v2-actions { flex-direction: column; width: 100%; gap: 10px; }
-    .hero-v2-actions a { width: 100%; justify-content: center; padding: 15px 22px !important; font-size: 0.95rem !important; }
-    .hero-trust { flex-direction: column; align-items: flex-start; gap: 10px; }
-    .hero-v2-image-wrap { height: 280px; border-radius: 20px; }
-    .hero-badge-float { top: 12px; right: 12px; padding: 8px 12px; font-size: 0.72rem; border-radius: 10px; }
-    .hero-card-float { display: none !important; }
-    .form-row-2 { grid-template-columns: 1fr; gap: 16px; }
-    .mobile-sticky-bar { display: flex; }
-    body { padding-bottom: 68px; }
-
-    /* Logos marquee : cartes plus compactes sur mobile */
-    .logos-track .logo-item { min-width: 150px; height: 60px; margin-right: 24px; padding: 8px 16px; }
-    .logos-track .logo-item img { max-height: 36px; max-width: 110px; }
-
-    /* Sections padding optimisé mobile */
-    .cabinet-section, .expertises-section, .results-dark-section, .methode-section, .simulator-section, .ressources-section, .faq-section-v2, .contact-section-v2 { padding: 48px 0; }
-
-    /* WhatsApp : bouton flottant (icône seule), au-dessus de la barre mobile */
-    .wa-float { right: 14px; bottom: 84px; width: 54px; height: 54px; }
-    .wa-float__icon svg { width: 28px; height: 28px; }
-    .contact-wa-cta { margin-top: 22px; }
-    .contact-wa-cta .wa-pill { width: 100%; }
-  }
-
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
+<a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
 <!-- ========== MAIN STICKY NAVIGATION ========== -->
 <header>
   <div class="nav-row">
     <a href="#top" class="brand-lockup" aria-label="MIRAJ Recouvrement">
-      <img src="assets/img/logo-miraj.png" alt="MIRAJ Recouvrement" class="brand-logo">
+      <img src="assets/img/logo-miraj.png" alt="MIRAJ Recouvrement" class="brand-logo" width="1080" height="664">
     </a>
 
     <nav class="primary-nav" id="primaryNav">
@@ -2049,39 +334,39 @@
         <li class="has-sub" id="servicesHasSub">
           <a href="#services">Expertises ▾</a>
           <div class="sub-menu">
-            <a href="#services" class="sub-menu-item" data-domain="etudes">
+            <a href="/etudes-commerciales-financieres" class="sub-menu-item">
               <div class="sub-menu-icon-wrap">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
               </div>
               <div class="sub-menu-content">
-                <h4>Études commerciales &amp; financières</h4>
+                <span class="sub-menu-title">Études commerciales &amp; financières</span>
                 <p>Enquêtes de solvabilité prédictive et analyse de risque client B2B.</p>
               </div>
             </a>
-            <a href="#services" class="sub-menu-item" data-domain="recouvrement">
+            <a href="/recouvrement-de-creances" class="sub-menu-item">
               <div class="sub-menu-icon-wrap">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
               </div>
               <div class="sub-menu-content">
-                <h4>Recouvrement de créances</h4>
+                <span class="sub-menu-title">Recouvrement de créances</span>
                 <p>Relance amiable prioritaire et procédures judiciaires Tunisie &amp; Export.</p>
               </div>
             </a>
-            <a href="#services" class="sub-menu-item" data-domain="relance">
+            <a href="/externalisation-relance-commerciale" class="sub-menu-item">
               <div class="sub-menu-icon-wrap">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
               </div>
               <div class="sub-menu-content">
-                <h4>Externalisation de la relance</h4>
+                <span class="sub-menu-title">Externalisation de la relance</span>
                 <p>Gestion proactive du poste client pour accélérer la trésorerie.</p>
               </div>
             </a>
-            <a href="#services" class="sub-menu-item" data-domain="formation">
+            <a href="/formation-conseil-juridique" class="sub-menu-item">
               <div class="sub-menu-icon-wrap">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
               </div>
               <div class="sub-menu-content">
-                <h4>Formation &amp; conseils juridiques</h4>
+                <span class="sub-menu-title">Formation &amp; conseils juridiques</span>
                 <p>Accompagnement des équipes sur la conformité et le cadre BCT.</p>
               </div>
             </a>
@@ -2104,12 +389,13 @@
       </div>
     </nav>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="primaryNav">
       <span></span><span></span><span></span>
     </button>
   </div>
 </header>
 
+<main id="main-content">
 <!-- ========== HERO SECTION (Image 1 Mockup) ========== -->
 <section class="hero-v2" id="top">
   <div class="container hero-v2-grid">
@@ -2119,7 +405,7 @@
         <span data-content-key="hero_badge">— CABINET DE RECOUVREMENT — ASSISTANCE JURIDIQUE</span>
       </div>
 
-      <h1>
+      <h1 data-content-key="hero_title" data-default-text="Vos impayés, recouvrés. Votre trésorerie, protégée.">
         Vos impayés,<br>
         <em class="text-emerald-italic">recouvrés.</em><br>
         Votre trésorerie,<br>
@@ -2152,11 +438,11 @@
     <!-- 3) Boutons d'action + ligne de réassurance -->
     <div class="hero-v2-cta reveal">
       <div class="hero-v2-actions">
-        <a href="#contact" class="btn-black-pill" style="padding: 14px 28px; font-size: 0.92rem;">
+        <a href="#contact" class="btn-black-pill">
           <span>Demander un audit gratuit</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
-        <a href="tel:+21620309212" class="btn-white-pill" style="padding: 14px 26px; font-size: 0.92rem;">
+        <a href="tel:+21620309212" class="btn-white-pill">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
           <span>Parler à un juriste</span>
         </a>
@@ -2355,16 +641,16 @@
 
     <div class="stats-grid-4" id="statsGrid">
       <div class="stat-col-v2 reveal">
-        <div class="stat-col-v2-num"><span class="counter" data-target="75" data-suffix="%">75%</span></div>
-        <div class="stat-col-v2-label">Taux de recouvrement moyen</div>
+        <div class="stat-col-v2-num"><span class="counter" data-content-key="stat_1_val" data-target="75" data-suffix="%">75%</span></div>
+        <div class="stat-col-v2-label" data-content-key="stat_1_lbl">Taux de recouvrement moyen</div>
       </div>
       <div class="stat-col-v2 reveal">
-        <div class="stat-col-v2-num"><span class="counter" data-target="48" data-suffix="h">48h</span></div>
-        <div class="stat-col-v2-label">Prise en charge des dossiers</div>
+        <div class="stat-col-v2-num"><span class="counter" data-content-key="stat_2_val" data-target="48" data-suffix="h">48h</span></div>
+        <div class="stat-col-v2-label" data-content-key="stat_2_lbl">Prise en charge des dossiers</div>
       </div>
       <div class="stat-col-v2 reveal">
-        <div class="stat-col-v2-num"><span class="counter" data-target="15" data-prefix="+">+15</span></div>
-        <div class="stat-col-v2-label">Années d'expérience</div>
+        <div class="stat-col-v2-num"><span class="counter" data-content-key="stat_3_val" data-target="15" data-prefix="+">+15</span></div>
+        <div class="stat-col-v2-label" data-content-key="stat_3_lbl">Années d'expérience</div>
       </div>
       <div class="stat-col-v2 reveal">
         <div class="stat-col-v2-num"><span class="counter" data-target="100" data-suffix="%">100%</span></div>
@@ -2388,8 +674,8 @@
       <a href="#contact" class="expertises-header-link">Discuter de mon besoin ↗</a>
     </div>
 
-    <div class="domain-tabs reveal" role="tablist">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="etudes" id="tab-etudes">
+    <div class="domain-tabs reveal" role="tablist" aria-label="Domaines d'expertise">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-etudes" data-tab="etudes" id="tab-etudes">
         <span class="tab-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
         </span>
@@ -2399,7 +685,7 @@
         </span>
       </button>
 
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="recouvrement" id="tab-recouvrement">
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-recouvrement" data-tab="recouvrement" id="tab-recouvrement">
         <span class="tab-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         </span>
@@ -2409,7 +695,7 @@
         </span>
       </button>
 
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="relance" id="tab-relance">
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-relance" data-tab="relance" id="tab-relance">
         <span class="tab-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         </span>
@@ -2419,7 +705,7 @@
         </span>
       </button>
 
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="formation" id="tab-formation">
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-formation" data-tab="formation" id="tab-formation">
         <span class="tab-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
         </span>
@@ -2431,16 +717,17 @@
     </div>
 
     <div class="domain-panels reveal">
-      <div class="tab-panel active" id="panel-etudes" role="tabpanel">
+      <div class="tab-panel active" id="panel-etudes" role="tabpanel" aria-labelledby="tab-etudes">
         <div class="domain-text">
           <span class="domain-num">01</span>
           <h3>Études commerciales et financières</h3>
           <p>Avant toute procédure, nos études suivies de nos analyses vous permettent de choisir la meilleure stratégie de recouvrement, vous évitant des démarches coûteuses et hasardeuses. Il est aussi possible de prévenir en amont le risque client en évaluant, grâce à nos outils d'étude, la santé financière de votre clientèle.</p>
+          <div class="tab-cta-row"><a href="/etudes-commerciales-financieres" class="tab-detail-link">Découvrir la page dédiée →</a></div>
         </div>
         <div class="domain-visual"><picture><source srcset="assets/img/service-formation.webp" type="image/webp"><img src="assets/img/service-formation.jpg" alt="Études commerciales et financières - Loupe dorée sur document et balance de justice, analyse approfondie, style dark corporate bleu nuit et or" loading="lazy" width="1536" height="1024"></picture></div>
       </div>
 
-      <div class="tab-panel" id="panel-recouvrement" role="tabpanel">
+      <div class="tab-panel" id="panel-recouvrement" role="tabpanel" aria-labelledby="tab-recouvrement">
         <div class="domain-text">
           <span class="domain-num">02</span>
           <h3>Recouvrement de créances</h3>
@@ -2450,11 +737,12 @@
             <li><strong>Recouvrement judiciaire</strong> — injonction de payer, saisie conservatoire, exécution forcée en lien avec nos partenaires juridiques.</li>
             <li><strong>Suivi &amp; reporting</strong> — un interlocuteur dédié vous informe à chaque étape de l'avancement de votre dossier.</li>
           </ul>
+          <div class="tab-cta-row"><a href="/recouvrement-de-creances" class="tab-detail-link">Découvrir la page dédiée →</a></div>
         </div>
         <div class="domain-visual"><picture><source srcset="assets/img/service-recouvrement.webp" type="image/webp"><img src="assets/img/service-recouvrement.jpg" alt="Recouvrement de créances - Balance dorée avec argent et mallette avec marteau de justice, comptabilité décisive en litiges d'affaires" loading="lazy" width="1536" height="1024"></picture></div>
       </div>
 
-      <div class="tab-panel" id="panel-relance" role="tabpanel">
+      <div class="tab-panel" id="panel-relance" role="tabpanel" aria-labelledby="tab-relance">
         <div class="domain-text">
           <span class="domain-num">03</span>
           <h3>Externalisation de la relance commerciale</h3>
@@ -2464,11 +752,12 @@
             <li><strong>Relance curative</strong> — relances téléphoniques, courriers et emails personnalisés selon le profil de chaque débiteur.</li>
             <li><strong>Reporting régulier</strong> — tableaux de bord et comptes-rendus sur l'état de votre portefeuille créances pour une visibilité totale.</li>
           </ul>
+          <div class="tab-cta-row"><a href="/externalisation-relance-commerciale" class="tab-detail-link">Découvrir la page dédiée →</a></div>
         </div>
         <div class="domain-visual"><picture><source srcset="assets/img/service-relance.webp" type="image/webp"><img src="assets/img/service-relance.jpg" alt="Externalisation de la relance - Poignée de main ferme avec balance de justice en arrière-plan, rapports techniques viabilisant les accords judiciaires" loading="lazy" width="1536" height="1024"></picture></div>
       </div>
 
-      <div class="tab-panel" id="panel-formation" role="tabpanel">
+      <div class="tab-panel" id="panel-formation" role="tabpanel" aria-labelledby="tab-formation">
         <div class="domain-text">
           <span class="domain-num">04</span>
           <h3>Formation et consultations juridiques</h3>
@@ -2478,6 +767,7 @@
             <li><strong>Consultations juridiques</strong> — analyse de vos contrats commerciaux, conseil sur les procédures applicables et rédaction de clauses sécurisantes.</li>
             <li><strong>Accompagnement contentieux</strong> — orientation et suivi dans les procédures judiciaires en lien avec nos partenaires avocats.</li>
           </ul>
+          <div class="tab-cta-row"><a href="/formation-conseil-juridique" class="tab-detail-link">Découvrir la page dédiée →</a></div>
         </div>
         <div class="domain-visual"><picture><source srcset="assets/img/service-formation-conseil.webp" type="image/webp"><img src="assets/img/service-formation-conseil.jpg" alt="Formation et consultations juridiques - Séminaire de formation en droit dans une salle sombre, code juridique, marteau de justice et balance dorée au premier plan" loading="lazy" width="1264" height="848"></picture></div>
       </div>
@@ -2490,7 +780,7 @@
   <div class="container">
     <div class="aging-grid">
       <div class="aging-text reveal">
-        <h3>Le temps joue contre vous.</h3>
+        <h2>Le temps joue contre vous.</h2>
         <p>
           Le taux de recouvrement chute avec l'ancienneté de la créance. Passé 12 mois, moins de 20% des impayés sont récupérables. Agir tôt change tout.
         </p>
@@ -2592,25 +882,25 @@
       <div class="sim-badge-tag">SIMULATEUR</div>
       <div class="sim-field">
         <div class="sim-field-label">
-          <span>Montant des impayés</span>
+          <label for="montantSlider">Montant des impayés</label>
           <span class="sim-field-val" id="montantVal">25 000 DT</span>
         </div>
-        <input type="range" class="sim-slider" id="montantSlider" min="1000" max="100000" step="1000" value="25000">
+        <input type="range" class="sim-slider" id="montantSlider" min="1000" max="100000" step="1000" value="25000" aria-describedby="montantVal">
       </div>
 
       <div class="sim-field">
         <div class="sim-field-label">
-          <span>Taux de marge</span>
+          <label for="margeSlider">Taux de marge</label>
           <span class="sim-field-val" id="margeVal">15%</span>
         </div>
-        <input type="range" class="sim-slider" id="margeSlider" min="1" max="50" step="1" value="15">
+        <input type="range" class="sim-slider" id="margeSlider" min="1" max="50" step="1" value="15" aria-describedby="margeVal">
       </div>
 
       <div class="sim-output-box">
         <div class="sim-output-label">CA additionnel nécessaire pour compenser</div>
-        <div class="sim-output-num" id="caOutput">166 667 <span>DT</span></div>
+        <div class="sim-output-num" id="caOutput" aria-live="polite">166 667 <span>DT</span></div>
 
-        <a href="#contact" class="btn-black-pill" style="width: 100%; justify-content: center; padding: 14px;">
+        <a href="#contact" class="btn-black-pill sim-cta-btn">
           <span>Récupérer ces sommes</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </a>
@@ -2694,13 +984,13 @@
         <div class="guide-card-body">
           <h3>Recouvrement amiable</h3>
           <div class="guide-card-footer">
-            <button class="guide-btn-dl" onclick="openDownloadModal('amiable')">
+            <button type="button" class="guide-btn-dl" data-guide-open="amiable">
               <span>Télécharger le guide</span>
               <span class="arrow-orange">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </span>
             </button>
-            <span class="guide-meta-sub">PDF · Gratuit · Accès immédiat</span>
+            <span class="guide-meta-sub">PDF · Gratuit · Envoi par notre équipe</span>
           </div>
         </div>
       </article>
@@ -2729,13 +1019,13 @@
         <div class="guide-card-body">
           <h3>Psychologie du recouvrement</h3>
           <div class="guide-card-footer">
-            <button class="guide-btn-dl" onclick="openDownloadModal('psychologie')">
+            <button type="button" class="guide-btn-dl" data-guide-open="psychologie">
               <span>Télécharger le guide</span>
               <span class="arrow-orange">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </span>
             </button>
-            <span class="guide-meta-sub">PDF · Gratuit · Accès immédiat</span>
+            <span class="guide-meta-sub">PDF · Gratuit · Envoi par notre équipe</span>
           </div>
         </div>
       </article>
@@ -2764,13 +1054,13 @@
         <div class="guide-card-body">
           <h3>Le recouvrement juridique</h3>
           <div class="guide-card-footer">
-            <button class="guide-btn-dl" onclick="openDownloadModal('juridique')">
+            <button type="button" class="guide-btn-dl" data-guide-open="juridique">
               <span>Télécharger le guide</span>
               <span class="arrow-orange">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </span>
             </button>
-            <span class="guide-meta-sub">PDF · Gratuit · Accès immédiat</span>
+            <span class="guide-meta-sub">PDF · Gratuit · Envoi par notre équipe</span>
           </div>
         </div>
       </article>
@@ -2864,6 +1154,36 @@
           Les factures, bons de commande/livraison, contrats, échanges avec le débiteur et ses coordonnées complètes sont indispensables pour constituer un dossier solide.
         </div>
       </details>
+
+      <details class="faq-item-v2">
+        <summary>
+          <span>Quelle est la différence entre recouvrement amiable et recouvrement judiciaire en Tunisie ?</span>
+          <span class="faq-icon-circle">+</span>
+        </summary>
+        <div class="faq-body-v2">
+          Le recouvrement amiable repose sur la négociation, les relances structurées et la mise en demeure afin d'obtenir un paiement rapide sans procès ni détérioration de la relation client. Le recouvrement judiciaire intervient uniquement en cas de refus ou de contestation persistante, via les tribunaux tunisiens, avocats et huissiers-notaires.
+        </div>
+      </details>
+
+      <details class="faq-item-v2">
+        <summary>
+          <span>Comment fonctionne la procédure d'injonction de payer en Tunisie ?</span>
+          <span class="faq-icon-circle">+</span>
+        </summary>
+        <div class="faq-body-v2">
+          Prévue par le Code de Procédure Civile et Commerciale tunisien, l'injonction de payer permet d'obtenir rapidement un titre exécutoire lorsque la créance est certaine, liquide et exigible et appuyée par un écrit (facture acceptée, bon de livraison, contrat, traite ou chèque).
+        </div>
+      </details>
+
+      <details class="faq-item-v2">
+        <summary>
+          <span>Quel est le délai de prescription d'une facture impayée en Tunisie ?</span>
+          <span class="faq-icon-circle">+</span>
+        </summary>
+        <div class="faq-body-v2">
+          En droit tunisien, le délai général de prescription est de 15 ans (article 402 du Code des Obligations et des Contrats), sous réserve de prescriptions spéciales plus courtes selon la nature de l'obligation ou l'effet de commerce. Toutefois, plus une créance vieillit, plus le taux de recouvrement baisse : agir dans les premiers mois est déterminant.
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -2889,7 +1209,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
               </div>
               <div class="contact-info-text">
-                <span data-content-key="contact_phone">(+216) 20 309 212</span>
+                <a href="tel:+21620309212" class="contact-info-link-plain" data-content-key="contact_phone">+216 20 309 212</a>
                 <a href="tel:+21640013718" class="contact-fixe-inline">Fixe : (+216) 40 013 718</a>
               </div>
             </div>
@@ -2898,7 +1218,7 @@
               <div class="contact-info-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
               </div>
-              <span data-content-key="contact_email">info@miraj-recouv.com</span>
+              <a href="mailto:info@miraj-recouv.com" class="contact-info-link-plain" data-content-key="contact_email">info@miraj-recouv.com</a>
             </div>
 
             <div class="contact-info-row">
@@ -2906,7 +1226,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
               </div>
               <div class="contact-info-text">
-                <span data-content-key="contact_address">62, Avenue de France, Ben Arous</span>
+                <span data-content-key="contact_address">62, Avenue de France, 3ème étage – Bureau n°9, 2013 Ben Arous, Tunisie</span>
                 <a href="https://www.google.com/maps?q=36.7617263,10.2248333&amp;z=17" target="_blank" rel="noopener noreferrer" class="contact-map-inline">Voir sur Google Maps ↗</a>
               </div>
             </div>
@@ -2916,7 +1236,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.297.347-.495.115-.198.057-.371-.03-.52-.086-.148-.66-1.59-.904-2.176-.239-.578-.482-.5-.66-.51-.172-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               </div>
               <div class="contact-info-text">
-                <h4>WhatsApp — réponse rapide</h4>
+                <span class="contact-info-label">WhatsApp — réponse rapide</span>
                 <a href="https://wa.me/21620309212?text=Bonjour%20MIRAJ%20Recouvrement%2C%20je%20souhaite%20un%20audit%20gratuit%20de%20mon%20dossier%20d%27impay%C3%A9s."
                    data-content-key="contact_whatsapp"
                    target="_blank" rel="noopener noreferrer">+216 20 309 212</a>
@@ -2976,27 +1296,34 @@
           </div>
 
           <div class="form-group-v2">
-            <label for="cMessage">Message</label>
-            <textarea id="cMessage" placeholder="Décrivez votre situation..."></textarea>
+            <label for="cMessage">Message *</label>
+            <textarea id="cMessage" placeholder="Décrivez votre situation (montant approximatif, ancienneté, nature de la créance)..." required minlength="5"></textarea>
           </div>
 
-          <button type="submit" class="btn-black-pill" style="width: 100%; justify-content: center; padding: 14px; margin-top: 10px;">
+          <label class="form-checkbox-v2" for="cConsent">
+            <input type="checkbox" id="cConsent" required>
+            <span>J'accepte que mes données soient traitées par MIRAJ Recouvrement pour répondre à ma demande conformément à la <a href="/politique-de-confidentialite">politique de confidentialité</a> (Loi n° 2004-63 / RGPD).</span>
+          </label>
+
+          <button type="submit" class="btn-black-pill contact-submit-btn">
             <span>Envoyer ma demande</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </button>
+          <div id="contactFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
 
         </form>
       </div>
     </div>
   </div>
 </section>
+</main>
 
 <!-- ========== FOOTER SECTION (Image 4 Mockup) ========== -->
 <footer class="footer-v2">
   <div class="container footer-v2-grid">
     <div>
       <a href="#top" class="footer-v2-brand" aria-label="MIRAJ Recouvrement">
-        <img src="assets/img/logo-miraj.png" alt="MIRAJ Recouvrement" class="brand-logo footer-logo">
+        <img src="assets/img/logo-miraj.png" alt="MIRAJ Recouvrement" class="brand-logo footer-logo" width="1080" height="664">
       </a>
       <p data-content-key="about_text">
         Cabinet de recouvrement &amp; contentieux en Tunisie et à l'international. Honoraires 100% au résultat.
@@ -3018,24 +1345,24 @@
     </div>
 
     <div>
-      <h4>Navigation</h4>
+      <h2 class="footer-col-title">Navigation &amp; Services</h2>
       <ul>
         <li><a href="#apropos">Cabinet</a></li>
-        <li><a href="#services">Expertises</a></li>
-        <li><a href="#resultats">Résultats</a></li>
-        <li><a href="#garanties">Garanties</a></li>
-        <li><a href="#documentation">Ressources</a></li>
+        <li><a href="/etudes-commerciales-financieres">Études &amp; solvabilité</a></li>
+        <li><a href="/recouvrement-de-creances">Recouvrement de créances</a></li>
+        <li><a href="/externalisation-relance-commerciale">Externalisation relance</a></li>
+        <li><a href="/formation-conseil-juridique">Formation &amp; conseil juridique</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </div>
 
     <div>
-      <h4>Contact &amp; Accès</h4>
+      <h2 class="footer-col-title">Contact &amp; Accès</h2>
       <ul>
-        <li data-content-key="contact_phone">+216 20 309 212</li>
+        <li><a href="tel:+21620309212" data-content-key="contact_phone">+216 20 309 212</a></li>
         <li>Fixe : <a href="tel:+21640013718">+216 40 013 718</a></li>
-        <li data-content-key="contact_email">info@miraj-recouv.com</li>
-        <li data-content-key="contact_address">62, Avenue de France, Ben Arous</li>
+        <li><a href="mailto:info@miraj-recouv.com" data-content-key="contact_email">info@miraj-recouv.com</a></li>
+        <li data-content-key="contact_address">62, Avenue de France, 3ème étage – Bureau n°9, 2013 Ben Arous, Tunisie</li>
         <li class="footer-wa-item">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.297.347-.495.115-.198.057-.371-.03-.52-.086-.148-.66-1.59-.904-2.176-.239-.578-.482-.5-.66-.51-.172-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           <span class="footer-wa-prefix">WhatsApp :</span>
@@ -3053,7 +1380,7 @@
         <iframe src="https://www.google.com/maps?q=36.7617263,10.2248333&amp;z=17&amp;hl=fr&amp;output=embed" loading="lazy" title="MIRAJ Recouvrement — Localisation Google Maps : 62, Avenue de France, 2013 Ben Arous, Tunisie" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         <div class="contact-map-bar">
           <div class="contact-map-actions">
-            <a href="https://www.google.com/maps?q=36.7617263&amp;z=17" target="_blank" rel="noopener noreferrer" class="contact-map-btn contact-map-btn--ghost contact-map-btn--small">Ouvrir dans Google Maps ↗</a>
+            <a href="https://www.google.com/maps?q=36.7617263,10.2248333&amp;z=17" target="_blank" rel="noopener noreferrer" class="contact-map-btn contact-map-btn--ghost contact-map-btn--small">Ouvrir dans Google Maps ↗</a>
             <a href="https://www.google.com/maps/dir/?api=1&amp;destination=36.7617263,10.2248333" target="_blank" rel="noopener noreferrer" class="contact-map-btn contact-map-btn--gold contact-map-btn--small">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
               Obtenir l'itinéraire
@@ -3064,406 +1391,39 @@
     </div>
 
     <div>
-      <h4>Horaires &amp; Localisation</h4>
+      <h2 class="footer-col-title">Horaires &amp; Localisation</h2>
       <ul class="footer-hours">
         <li><strong>Lun - Ven</strong> <span>08:00 - 17:30</span></li>
         <li><strong>Samedi</strong> <span>08:00 - 14:00</span></li>
         <li><strong>Dimanche</strong> <span>Fermé</span></li>
       </ul>
-      <p style="margin-top:16px; font-size:0.84rem; color:#6B7280; line-height:1.5;">
-        <strong style="color:#111827;">Siège :</strong> 62, Avenue de France, 3ème étage – Bureau n°9, 2013 Ben Arous, Tunisie<br>
-        <span style="font-size:0.78rem; color:#9CA3AF;">Lat: 36.7617263, Long: 10.2248333 — Grand Tunis</span>
+      <p class="footer-address-note">
+        <strong>Siège :</strong> 62, Avenue de France, 3ème étage – Bureau n°9, 2013 Ben Arous, Tunisie<br>
+        <span class="footer-gps-meta">Lat: 36.7617263, Long: 10.2248333 — Grand Tunis</span>
       </p>
-      <p style="margin-top:12px; font-size:0.82rem; color:#6B7280;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" style="vertical-align:middle; margin-right:4px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <p class="footer-sla-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         Réponse sous 48h — Intervention Tunisie &amp; International
       </p>
     </div>
   </div>
 
-  <div class="container" style="border-top: 1px solid #EBEAE5; padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: #6B7280;">
+  <div class="container footer-legal-row">
     <div>© 2026 MIRAJ Recouvrement. Tous droits réservés.</div>
-    <div style="display: flex; gap: 20px;">
-      <a href="/mentions-legales.html" style="color: #6B7280; text-decoration: none;">Mentions Légales</a>
-      <a href="/politique-de-confidentialite.html" style="color: #6B7280; text-decoration: none;">Politique de Confidentialité</a>
+    <div class="footer-legal-links">
+      <a href="/mentions-legales">Mentions Légales</a>
+      <a href="/politique-de-confidentialite">Politique de Confidentialité</a>
     </div>
   </div>
 </footer>
 
-<script>
-  const PAGE_LOADED_AT = Date.now();
-  // mobile menu
-  const menuToggle = document.getElementById('menuToggle');
-  const primaryNav = document.getElementById('primaryNav');
-  if (menuToggle && primaryNav) {
-    menuToggle.addEventListener('click', () => {
-      const open = primaryNav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', open);
-    });
-    primaryNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        if (window.innerWidth <= 960) {
-          primaryNav.classList.remove('open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-    });
-  }
-
-  // Sous-menu "Expertises" (mobile)
-  const servicesHasSub = document.getElementById('servicesHasSub');
-  if (servicesHasSub) {
-    servicesHasSub.addEventListener('click', (e) => {
-      if (window.innerWidth <= 960 && e.target.closest('.has-sub') === servicesHasSub && !e.target.closest('.sub-menu a')) {
-        e.preventDefault();
-        servicesHasSub.classList.toggle('open');
-      }
-    });
-  }
-
-  // liens sous-menu -> onglet correspondant
-  document.querySelectorAll('[data-domain]').forEach(link => {
-    link.addEventListener('click', () => {
-      const b = document.getElementById('tab-' + link.dataset.domain);
-      if (b) b.click();
-    });
-  });
-
-  // tabs
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected','true');
-      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
-    });
-  });
-
-  // FAQ accordéon : bascule dynamique des icônes + / −
-  document.querySelectorAll('.faq-item-v2').forEach((item) => {
-    item.addEventListener('toggle', () => {
-      const icon = item.querySelector('.faq-icon-circle');
-      if (icon) icon.textContent = item.open ? '−' : '+';
-    });
-  });
-
-  // simulator (Design 2026 Exact)
-  const mSlider = document.getElementById('montantSlider');
-  const mgSlider = document.getElementById('margeSlider');
-  const mVal = document.getElementById('montantVal');
-  const mgVal = document.getElementById('margeVal');
-  const caOutput = document.getElementById('caOutput');
-
-  function updateSimulator() {
-    if (!mSlider || !mgSlider || !caOutput) return;
-    const montant = parseFloat(mSlider.value) || 0;
-    const marge = parseFloat(mgSlider.value) || 1;
-
-    if (mVal) mVal.textContent = Math.round(montant).toLocaleString('fr-FR') + ' DT';
-    if (mgVal) mgVal.textContent = marge + '%';
-
-    const ca = montant / (marge / 100);
-    caOutput.innerHTML = Math.round(ca).toLocaleString('fr-FR') + ' <span>DT</span>';
-  }
-
-  if (mSlider && mgSlider) {
-    mSlider.addEventListener('input', updateSimulator);
-    mgSlider.addEventListener('input', updateSimulator);
-    updateSimulator();
-  }
-
-
-
-  // aging bars reveal on scroll
-  const bars = document.querySelectorAll('.aging-bar');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        bars.forEach((b, i) => setTimeout(() => b.classList.add('visible'), i * 150));
-        observer.disconnect();
-      }
-    });
-  }, { threshold: 0.3 });
-  const agingSection = document.getElementById('agingBars');
-  if (agingSection) observer.observe(agingSection);
-
-  // ---------- Scroll reveal (blocs) ----------
-  const revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const revealObs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObs.unobserve(entry.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(el => revealObs.observe(el));
-  } else {
-    revealEls.forEach(el => el.classList.add('is-visible'));
-  }
-
-  // ---------- Compteurs animés (chiffres) ----------
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function animateCounter(el) {
-    const target = parseFloat(el.dataset.target) || 0;
-    const prefix = el.dataset.prefix || '';
-    const suffix = el.dataset.suffix || '';
-    if (reduceMotion) { el.textContent = prefix + target + suffix; return; }
-    const duration = 1600;
-    const start = performance.now();
-    function tick(now) {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = prefix + Math.round(target * eased) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-  const counters = document.querySelectorAll('.counter');
-  if (counters.length && 'IntersectionObserver' in window) {
-    const counterObs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { animateCounter(entry.target); counterObs.unobserve(entry.target); }
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(c => counterObs.observe(c));
-  }
-
-  // ---------- Slider Chain Problème vs Solution ----------
-  const track = document.getElementById('probTrack');
-  const prevBtn = document.getElementById('probPrevBtn');
-  const nextBtn = document.getElementById('probNextBtn');
-  const dotsContainer = document.getElementById('probDots');
-
-  if (track && prevBtn && nextBtn && dotsContainer) {
-    const cards = track.querySelectorAll('.prob-sol-card');
-
-    // Generate pagination dots
-    cards.forEach((_, idx) => {
-      const dot = document.createElement('div');
-      dot.className = 'slider-dot' + (idx === 0 ? ' active' : '');
-      dot.addEventListener('click', () => {
-        const cardWidth = cards[0].offsetWidth + 28;
-        track.scrollTo({ left: idx * cardWidth, behavior: 'smooth' });
-      });
-      dotsContainer.appendChild(dot);
-    });
-
-    function updateSliderNav() {
-      const cardWidth = cards[0].offsetWidth + 28;
-      const scrollPos = track.scrollLeft;
-      const activeIdx = Math.round(scrollPos / cardWidth);
-
-      prevBtn.disabled = scrollPos <= 10;
-      nextBtn.disabled = scrollPos + track.clientWidth >= track.scrollWidth - 10;
-
-      const dots = dotsContainer.querySelectorAll('.slider-dot');
-      dots.forEach((dot, idx) => {
-        dot.classList.toggle('active', idx === activeIdx);
-      });
-    }
-
-    prevBtn.addEventListener('click', () => {
-      const cardWidth = cards[0].offsetWidth + 28;
-      track.scrollBy({ left: -cardWidth, behavior: 'smooth' });
-    });
-
-    nextBtn.addEventListener('click', () => {
-      const cardWidth = cards[0].offsetWidth + 28;
-      track.scrollBy({ left: cardWidth, behavior: 'smooth' });
-    });
-
-    track.addEventListener('scroll', updateSliderNav);
-    window.addEventListener('resize', updateSliderNav);
-    updateSliderNav();
-  }
-
-  // ---------- modal téléchargement ----------
-  const guideLabels = {
-    amiable:      'Guide Recouvrement amiable',
-    psychologie:  'Guide Psychologie du recouvrement',
-    juridique:    'Guide Recouvrement juridique',
-  };
-
-  function openDownloadModal(guide) {
-    const backdrop = document.getElementById('downloadModal');
-    const select   = document.getElementById('modalGuide');
-    // pre-select the right guide
-    for (let opt of select.options) {
-      opt.selected = (opt.value === guide);
-    }
-    backdrop.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-    // focus first input
-    setTimeout(() => document.getElementById('modalNom').focus(), 100);
-  }
-
-  function closeDownloadModal() {
-    const backdrop = document.getElementById('downloadModal');
-    backdrop.classList.remove('is-open');
-    document.body.style.overflow = '';
-    // reset form
-    document.getElementById('modalForm').reset();
-    document.querySelectorAll('#modalForm .error').forEach(el => el.classList.remove('error'));
-    const btn = document.getElementById('modalSubmitBtn');
-    btn.textContent = 'Télécharger le guide ➜';
-    btn.classList.remove('success');
-    btn.disabled = false;
-  }
-
-  // close on backdrop click
-  document.getElementById('downloadModal').addEventListener('click', function(e) {
-    if (e.target === this) closeDownloadModal();
-  });
-
-  // close on Escape
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeDownloadModal();
-  });
-
-  // ── Formulaire de téléchargement → API ──────────────────────
-  document.getElementById('modalForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    let valid = true;
-    this.querySelectorAll('[required]').forEach(field => {
-      field.classList.remove('error');
-      if (!field.value.trim()) { field.classList.add('error'); valid = false; }
-    });
-    const emailField = document.getElementById('modalEmail');
-    if (emailField.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value)) {
-      emailField.classList.add('error'); valid = false;
-    }
-    if (!valid) return;
-
-    const btn = document.getElementById('modalSubmitBtn');
-    btn.textContent = 'Envoi en cours…';
-    btn.disabled = true;
-
-    try {
-      const res = await fetch('/api/download', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          guide:      document.getElementById('modalGuide').value,
-          nom:        document.getElementById('modalNom').value,
-          telephone:  document.getElementById('modalTel').value,
-          fonction:   document.getElementById('modalFonction').value,
-          entreprise: document.getElementById('modalEntreprise').value,
-          email:      document.getElementById('modalEmail').value,
-          website:    (document.querySelector('#modalForm [name="website"]') ? document.querySelector('#modalForm [name="website"]').value : ''),
-          _t:         PAGE_LOADED_AT
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Erreur serveur');
-
-      btn.textContent = '✓ Demande envoyée !';
-      btn.classList.add('success');
-      setTimeout(() => closeDownloadModal(), 2800);
-    } catch (err) {
-      btn.textContent = 'Télécharger le guide ➜';
-      btn.disabled = false;
-      alert('Erreur : ' + err.message + '\n\nVérifiez que le serveur est bien démarré (node server.js)');
-    }
-  });
-
-  // ── Formulaire de contact → API ──────────────────────────────
-  const contactForm = document.getElementById('contactForm') || document.querySelector('form.contact-form-v2');
-  if (contactForm) {
-    contactForm.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const btn = this.querySelector('button[type="submit"]');
-      const orig = btn.innerHTML;
-      btn.innerHTML = '<span>Envoi…</span>'; btn.disabled = true;
-
-      try {
-        const companyEl = document.getElementById('cCompany');
-        const telEl = document.getElementById('cTel');
-        const res = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            nom:       document.getElementById('cName') ? document.getElementById('cName').value : '',
-            entreprise:companyEl ? companyEl.value : '',
-            email:     document.getElementById('cEmail') ? document.getElementById('cEmail').value : '',
-            telephone: telEl ? telEl.value : '',
-            service:   document.getElementById('cSubject') ? document.getElementById('cSubject').value : '',
-            message:   document.getElementById('cMessage') ? document.getElementById('cMessage').value : '',
-            website:   (document.querySelector('#contactForm [name="website"]') ? document.querySelector('#contactForm [name="website"]').value : ''),
-            _t:        PAGE_LOADED_AT
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Erreur serveur');
-
-        btn.innerHTML = '<span>✓ Message envoyé !</span>';
-        btn.style.background = '#F5A623';
-        this.reset();
-        setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; btn.disabled = false; }, 4000);
-      } catch (err) {
-        btn.innerHTML = orig; btn.disabled = false;
-        alert('Erreur : ' + err.message + '\n\nVérifiez que le serveur est bien démarré (node server.js)');
-      }
-    });
-  }
-
-  // ---------- Contenu dynamique CMS (/api/content) ----------
-
-  // Normalise un numéro saisi dans l'admin vers un format exploitable par wa.me
-  // (+216 20 309 212 → 21620309212, 20309212 → 21620309212)
-  function waDigits(val) {
-    let n = String(val || '').replace(/[^\d]/g, '');
-    if (n.indexOf('00') === 0) n = n.slice(2);
-    if (n.length === 8) n = '216' + n; // numéro local tunisien
-    return n;
-  }
-
-  async function loadDynamicContent() {
-    try {
-      const res = await fetch('/api/content');
-      if (!res.ok) return;
-      const content = await res.json();
-      for (const [key, val] of Object.entries(content)) {
-        if (!val) continue;
-        document.querySelectorAll('[data-content-key="' + key + '"]').forEach((el) => {
-          const href = el.getAttribute('href') || '';
-          if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-            el.value = val;
-          } else if (el.tagName === 'A' && href.indexOf('tel:') === 0) {
-            el.setAttribute('href', 'tel:' + String(val).replace(/\s+/g, ''));
-            // Préserver l'icône puce téléphone si présente
-            const chip = el.querySelector('.phone-chip');
-            if (chip) {
-              el.innerHTML = '';
-              el.appendChild(chip);
-              el.appendChild(document.createTextNode(' ' + val));
-            } else {
-              el.textContent = val;
-            }
-          } else if (el.tagName === 'A' && href.indexOf('mailto:') === 0) {
-            el.setAttribute('href', 'mailto:' + val);
-            el.textContent = val;
-          } else if (el.tagName === 'A' && /^https?:\/\/wa\.me\//i.test(href)) {
-            // WhatsApp : on conserve le message pré-rempli, on remplace le numéro
-            const q = href.indexOf('?') > -1 ? href.slice(href.indexOf('?')) : '';
-            el.setAttribute('href', 'https://wa.me/' + waDigits(val) + q);
-            const label = el.querySelector('[data-wa-label]');
-            if (label) label.textContent = val;
-            else if (!el.children.length) el.textContent = val;
-          } else {
-            el.textContent = val;
-          }
-        });
-      }
-    } catch (e) { /* mode statique : on conserve le contenu par défaut */ }
-  }
-  loadDynamicContent();
-</script>
+<script src="/assets/js/main.js" defer></script>
 
 <!-- ========== MODALE TÉLÉCHARGEMENT ========== -->
 <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
-    <button class="modal-close" onclick="closeDownloadModal()" aria-label="Fermer">✕</button>
-    <h3 id="modalTitle">Télécharger le guide</h3>
+    <button type="button" class="modal-close" data-modal-close aria-label="Fermer">✕</button>
+    <h3 id="modalTitle">Recevoir le guide</h3>
 
     <form id="modalForm" novalidate>
       <div class="hp-field" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -3503,9 +1463,15 @@
         <input type="email" id="modalEmail" name="email" placeholder="vous@entreprise.com" required>
       </div>
 
+      <label class="form-checkbox-v2" for="modalConsent" style="margin-bottom:10px;">
+        <input type="checkbox" id="modalConsent" required>
+        <span>J'accepte le traitement de mes données selon la <a href="/politique-de-confidentialite">politique de confidentialité</a>.</span>
+      </label>
+
       <button type="submit" class="modal-submit" id="modalSubmitBtn">
-        Télécharger le guide ➜
+        Demander le guide ➜
       </button>
+      <div id="modalFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
     </form>
   </div>
 </div>

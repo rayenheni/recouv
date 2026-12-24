@@ -40,6 +40,8 @@ function initDB() {
       service     TEXT,
       message     TEXT    NOT NULL,
       is_read     INTEGER NOT NULL DEFAULT 0,
+      status      TEXT    NOT NULL DEFAULT 'nouveau',
+      notes       TEXT    NOT NULL DEFAULT '',
       created_at  TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
@@ -52,6 +54,8 @@ function initDB() {
       entreprise  TEXT    NOT NULL,
       email       TEXT    NOT NULL,
       is_read     INTEGER NOT NULL DEFAULT 0,
+      status      TEXT    NOT NULL DEFAULT 'nouveau',
+      notes       TEXT    NOT NULL DEFAULT '',
       created_at  TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
@@ -59,6 +63,7 @@ function initDB() {
       id            INTEGER PRIMARY KEY AUTOINCREMENT,
       username      TEXT    UNIQUE NOT NULL,
       password_hash TEXT    NOT NULL,
+      token_version INTEGER NOT NULL DEFAULT 1,
       created_at    TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
@@ -67,6 +72,13 @@ function initDB() {
       value TEXT NOT NULL
     );
   `);
+
+  // Migration idempotente pour les bases SQLite existantes (no-op sur JsonDatabase)
+  ensureColumn(db, 'contacts', 'status', "TEXT NOT NULL DEFAULT 'nouveau'");
+  ensureColumn(db, 'contacts', 'notes', "TEXT NOT NULL DEFAULT ''");
+  ensureColumn(db, 'downloads', 'status', "TEXT NOT NULL DEFAULT 'nouveau'");
+  ensureColumn(db, 'downloads', 'notes', "TEXT NOT NULL DEFAULT ''");
+  ensureColumn(db, 'admins', 'token_version', 'INTEGER NOT NULL DEFAULT 1');
 
   // Seed default content (idempotent : ajoute aussi les nouvelles clés aux bases existantes)
   {
@@ -83,8 +95,13 @@ function initDB() {
       contact_phone: "+216 20 309 212",
       contact_email: "info@miraj-recouv.com",
       contact_whatsapp: "+216 20 309 212",
-      contact_address: "62, Avenue de France, Ben Arous, Tunisie",
-      about_text: "Cabinet de recouvrement & contentieux en Tunisie et à l'international. Honoraires 100% au résultat."
+      contact_address: "62, Avenue de France, 3ème étage – Bureau n°9, 2013 Ben Arous, Tunisie",
+      about_text: "Cabinet de recouvrement & contentieux en Tunisie et à l'international. Honoraires 100% au résultat.",
+      seo_title: "Recouvrement de créances en Tunisie | MIRAJ Recouvrement",
+      seo_desc: "Recouvrement de créances en Tunisie et à l'international : amiable, judiciaire, relance commerciale et études de solvabilité. Honoraires au résultat.",
+      seo_canonical: "https://miraj-recouv.com/",
+      seo_geo: "Ben Arous, Tunisie (TN-13) — Lat: 36.7617263, Long: 10.2248333",
+      admin_path: "admin"
     };
     const stmt = db.prepare('INSERT OR IGNORE INTO site_content (key, value) VALUES (?, ?)');
     for (const [k, v] of Object.entries(defaultContent)) {
@@ -93,6 +110,16 @@ function initDB() {
   }
 
   console.log('📦  Base de données SQLite initialisée');
+}
+
+function ensureColumn(db, table, col, def) {
+  try {
+    if (typeof db.pragma !== 'function') return;
+    const cols = db.pragma(`table_info(${table})`);
+    if (Array.isArray(cols) && !cols.some((c) => c.name === col)) {
+      db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${def}`);
+    }
+  } catch { /* ignore on fallback store */ }
 }
 
 // ── Créer l'admin par défaut si inexistant ─────────────────────
@@ -105,8 +132,8 @@ function createDefaultAdmin() {
     console.warn('⚠️  AVERTISSEMENT : ADMIN_PASSWORD non défini. Utilisation du mot de passe par défaut. À définir impérativement en production !');
   }
 
-  const existing = db.prepare('SELECT id FROM admins WHERE username = ?').get(username);
-  if (!existing) {
+  const countRow = db.prepare('SELECT COUNT(*) as n FROM admins').get();
+  if (!countRow || countRow.n === 0) {
     const hash = bcrypt.hashSync(password, 12);
     db.prepare('INSERT INTO admins (username, password_hash) VALUES (?, ?)').run(username, hash);
     console.log(`👤  Compte admin créé  →  ${username}`);

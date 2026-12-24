@@ -43,21 +43,86 @@ const isDevStatic = process.env.NODE_ENV !== 'production';
 // code serveur, aux données (contacts, hash admin) et aux fichiers de travail.
 const NON_PUBLIC = [
   /^\/server(\/|$)/i,
+  /^\/functions(\/|$)/i,
+  /^\/migrations(\/|$)/i,
+  /^\/scripts(\/|$)/i,
   /^\/node_modules(\/|$)/i,
   /^\/api\/.*\.js$/i,
   /^\/package(-lock)?\.json$/i,
-  /^\/(netlify\.toml|vercel\.json)$/i,
+  /^\/(netlify\.toml|vercel\.json|wrangler\.toml)$/i,
+  /^\/_(headers|redirects)$/i,
+  /^\/benchmark-report\.html$/i,
+  /^\/Rapport_Benchmark_MIRAJ\.pdf$/i,
+  /^\/\.env/i,
   /^\/.*\.(md|py|db|sqlite|sqlite3|log|ya?ml|lock)$/i,
 ];
 app.use((req, res, next) => {
-  const p = decodeURIComponent(req.path);
+  let p;
+  try {
+    p = decodeURIComponent(req.path).replace(/\\/g, '/');
+  } catch {
+    return res.status(400).type('text/plain').send('Bad request');
+  }
   if (NON_PUBLIC.some(re => re.test(p))) return res.status(404).type('text/plain').send('Not found');
   next();
 });
 
-// Espace admin : jamais indexé (en-tête posé avant le static racine)
-app.use('/admin', (_req, res, next) => {
-  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+// Espace admin : chemin dynamique configurable depuis Paramètres
+const ADMIN_PATH_RE = /^[a-z0-9][a-z0-9_-]{2,39}$/;
+function getAdminSlug() {
+  try {
+    const { getDB } = require('./db');
+    const row = getDB().prepare('SELECT value FROM site_content WHERE key = ?').get('admin_path');
+    if (row && typeof row.value === 'string' && ADMIN_PATH_RE.test(row.value)) return row.value;
+  } catch { /* fallback */ }
+  return 'admin';
+}
+
+const adminDir = path.join(__dirname, '..', 'admin');
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api/')) return next();
+  const slug = getAdminSlug();
+  const base = '/' + slug;
+
+  // Redirection vers slash final pour que les chemins relatifs (admin.css/admin.js) fonctionnent
+  if (req.path === base) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    return res.redirect(302, base + '/');
+  }
+
+  // Servir le panneau admin sur /<slug>/
+  if (req.path.startsWith(base + '/')) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    const sub = req.path.slice(base.length);
+    if (sub === '/admin.css') return res.sendFile(path.join(adminDir, 'admin.css'));
+    if (sub === '/admin.js') return res.sendFile(path.join(adminDir, 'admin.js'));
+    res.setHeader('Cache-Control', 'no-store');
+    return res.sendFile(path.join(adminDir, 'index.html'));
+  }
+
+  // Bloquer l'ancien chemin /admin si le client l'a personnalisé
+  if (slug !== 'admin' && (req.path === '/admin' || req.path.startsWith('/admin/'))) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    return res.status(404).type('text/plain').send('Not found');
+  }
+
+  next();
+});
+
+// URLs propres : redirections 301 depuis .html vers la version sans extension
+const CLEAN_URL_SLUGS = new Set([
+  '/etudes-commerciales-financieres.html',
+  '/recouvrement-de-creances.html',
+  '/externalisation-relance-commerciale.html',
+  '/formation-conseil-juridique.html',
+  '/mentions-legales.html',
+  '/politique-de-confidentialite.html',
+]);
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  const q = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
+  if (req.path === '/index.html') return res.redirect(301, '/' + q);
+  if (CLEAN_URL_SLUGS.has(req.path)) return res.redirect(301, req.path.slice(0, -5) + q);
   next();
 });
 
@@ -68,14 +133,12 @@ app.use('/assets', express.static(path.join(__dirname, '..', 'assets'), isDevSta
 
 app.use(express.static(path.join(__dirname, '..'), {
   dotfiles: 'deny',
+  extensions: ['html'],
   setHeaders(res) { if (isDevStatic) res.setHeader('Cache-Control', 'no-store'); }
 }));
 
 // Favicon legacy (navigateurs/crawlers qui réclament /favicon.ico)
 app.get('/favicon.ico', (_req, res) => res.redirect(301, '/assets/img/favicon-48.png'));
-
-// Serve admin panel (l'en-tête X-Robots-Tag est posé plus haut, avant le static racine)
-app.use('/admin', express.static(path.join(__dirname, '..', 'admin')));
 
 // ── Routes API ────────────────────────────────────────────────
 app.use('/api/contact',  sec.formLimiter, sec.antiSpam, require('./routes/contact'));
@@ -86,10 +149,19 @@ app.use('/api/admin',    require('./routes/admin'));
 app.get('/api/content', (_req, res) => {
   try {
     const { getDB } = require('./db');
+    const { loadTurnstileConfig } = require('./turnstile');
     const db = getDB();
     const rows = db.prepare('SELECT key, value FROM site_content').all();
     const content = {};
-    rows.forEach(r => { content[r.key] = r.value; });
+    rows.forEach(r => {
+      if (r.key === 'admin_path' || r.key.startsWith('seo_') || r.key.startsWith('smtp_') || r.key.startsWith('turnstile_')) return;
+      content[r.key] = r.value;
+    });
+    const tsCfg = loadTurnstileConfig(db);
+    if (tsCfg.enabled && tsCfg.siteKey) {
+      content.turnstile_site_key = tsCfg.siteKey;
+    }
+    res.setHeader('Cache-Control', 'no-cache');
     res.json(content);
   } catch (_ex) {
     res.status(500).json({ error: 'Erreur serveur' });
@@ -98,11 +170,6 @@ app.get('/api/content', (_req, res) => {
 
 // ── Health check ──────────────────────────────────────────────
 app.get('/api/health', (_req, res) => res.json({ status: 'ok', time: new Date().toISOString() }));
-
-// ── SPA fallback for admin ────────────────────────────────────
-app.get('/admin*', (_req, res) => {
-  res.sendFile(path.join(__dirname, '..', 'admin', 'index.html'));
-});
 
 // ── 404 pour l'API ────────────────────────────────────────────
 app.use('/api', (_req, res) => {

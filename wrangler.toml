@@ -1,0 +1,16 @@
+# ============================================================
+#  MIRAJ Recouvrement — Cloudflare Pages + D1 Configuration
+# ============================================================
+name = "miraj-recouvrement"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+# Base de données gratuite Cloudflare D1 (SQLite serverless distribué)
+# 1. Créez la base : npx wrangler d1 create miraj-db
+# 2. Remplacez database_id ci-dessous par l'ID retourné
+# 3. Appliquez le schéma : npx wrangler d1 execute miraj-db --remote --file=migrations/0001_init.sql
+[[d1_databases]]
+binding = "DB"
+database_name = "miraj-db"
+database_id = "39816bc0-3aa2-4512-af4f-3c703c5cd190"
+migrations_dir = "migrations"

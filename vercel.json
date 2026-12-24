@@ -1,9 +1,45 @@
 {
   "version": 2,
+  "cleanUrls": true,
   "rewrites": [
     {
       "source": "/api/(.*)",
       "destination": "/api/index.js"
+    }
+  ],
+  "redirects": [
+    { "source": "/server/:path*", "destination": "/404", "permanent": false },
+    { "source": "/package.json", "destination": "/404", "permanent": false },
+    { "source": "/package-lock.json", "destination": "/404", "permanent": false },
+    { "source": "/benchmark-report.html", "destination": "/404", "permanent": false },
+    { "source": "/Rapport_Benchmark_MIRAJ.pdf", "destination": "/404", "permanent": false },
+    { "source": "/audit-seo-miraj.md", "destination": "/404", "permanent": false },
+    { "source": "/README.md", "destination": "/404", "permanent": false },
+    { "source": "/generate_benchmark_pdf.py", "destination": "/404", "permanent": false },
+    { "source": "/netlify.toml", "destination": "/404", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; frame-src 'self' https://www.google.com https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self';" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
     }
   ]
 }
