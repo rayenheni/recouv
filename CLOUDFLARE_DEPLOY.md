@@ -48,13 +48,13 @@ Dans **Settings → Variables and Secrets** (en mode **Encrypt** pour les secret
 | `JWT_SECRET` | Chaîne aléatoire ≥ 32 caractères (`node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`) |
 | `ADMIN_USERNAME` | `admin` (ou identifiant personnalisé) |
 | `ADMIN_PASSWORD` | Mot de passe fort ≥ 10 car. (majuscule, minuscule, chiffre) |
-| `ALLOWED_ORIGINS` | `https://miraj-recouv.com,https://www.miraj-recouv.com` |
+| `ALLOWED_ORIGINS` | `https://mirajrecovery.com,https://www.mirajrecovery.com` |
 
 Relancez un déploiement (**Deployments → Retry deployment**) pour activer les bindings et variables.
 
 ## 5. Lier votre nom de domaine personnalisé
 Dans votre projet Pages (**Custom domains → Set up a custom domain**) :
-1. Ajoutez `miraj-recouv.com` puis `www.miraj-recouv.com`.
+1. Ajoutez `mirajrecovery.com` puis `www.mirajrecovery.com`.
 2. Si votre domaine est déjà sur Cloudflare DNS, les enregistrements CNAME sont créés automatiquement.
 3. Sinon, chez votre registrar (ex. OVH, Namecheap, etc.), ajoutez le domaine dans Cloudflare et remplacez les serveurs DNS (nameservers).
 4. Activez **SSL/TLS → Full (Strict)** et **Always Use HTTPS**.
@@ -70,18 +70,18 @@ Dans votre projet Pages (**Custom domains → Set up a custom domain**) :
    - **Destinataire (To)** : l'adresse où vous souhaitez recevoir les alertes.
 5. Enregistrez puis cliquez sur **« Envoyer un email de test »**.
 
-*(Note : le port 25 est bloqué par Cloudflare Workers — utilisez impérativement le port **465 SSL/TLS**. Si vous utilisez **Google Workspace** avec `miraj-recouv.com`, ajoutez dans Cloudflare DNS les enregistrements **SPF** `v=spf1 include:_spf.google.com ~all`, **DKIM** fourni par Google Admin, et **DMARC** `_dmarc` `v=DMARC1; p=quarantine; rua=mailto:info@miraj-recouv.com`.)*
+*(Note : le port 25 est bloqué par Cloudflare Workers — utilisez impérativement le port **465 SSL/TLS**. Si vous utilisez **Google Workspace** avec `mirajrecovery.com`, ajoutez dans Cloudflare DNS les enregistrements **SPF** `v=spf1 include:_spf.google.com ~all`, **DKIM** fourni par Google Admin, et **DMARC** `_dmarc` `v=DMARC1; p=quarantine; rua=mailto:info@miraj-recouv.com`.)*
 
 ## 7. Protection anti-spam Cloudflare Turnstile (optionnel)
-1. Dans Cloudflare Dashboard → **Turnstile → Add widget** : choisissez le mode **Managed** et ajoutez `miraj-recouv.com` (et `localhost` pour les tests locaux).
+1. Dans Cloudflare Dashboard → **Turnstile → Add widget** : choisissez le mode **Managed** et ajoutez `mirajrecovery.com` (et `localhost` pour les tests locaux).
 2. Copiez la **Site Key** et la **Secret Key** dans **Admin → Paramètres → Cloudflare Turnstile** (la clé secrète est chiffrée AES-256-GCM et n'est jamais exposée publiquement).
-3. Alternative via variables d'environnement Pages : `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, et `TURNSTILE_HOSTNAMES` (ex. `miraj-recouv.com,www.miraj-recouv.com`).
+3. Alternative via variables d'environnement Pages : `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, et `TURNSTILE_HOSTNAMES` (ex. `mirajrecovery.com,www.mirajrecovery.com`).
 
 ## 8. Statistiques sans cookies (Cloudflare Web Analytics)
-Dans Cloudflare Dashboard → **Analytics & Logs → Web Analytics → Add a site**, sélectionnez `miraj-recouv.com` : aucune bannière cookies n'est requise (100% respectueux de la confidentialité).
+Dans Cloudflare Dashboard → **Analytics & Logs → Web Analytics → Add a site**, sélectionnez `mirajrecovery.com` : aucune bannière cookies n'est requise (100% respectueux de la confidentialité).
 
 ## 9. Vérifications post-déploiement
-- `https://miraj-recouv.com/api/health` → `{ "status": "ok", "runtime": "cloudflare-pages-d1" }`
-- `https://miraj-recouv.com/admin` → connectez-vous avec `ADMIN_USERNAME` / `ADMIN_PASSWORD`.
-- `https://miraj-recouv.com/sitemap.xml` → contient les 7 pages (accueil, 4 services, 2 légales).
-- `https://miraj-recouv.com/server/server.js` → HTTP 404.
+- `https://mirajrecovery.com/api/health` → `{ "status": "ok", "runtime": "cloudflare-pages-d1" }`
+- `https://mirajrecovery.com/admin` → connectez-vous avec `ADMIN_USERNAME` / `ADMIN_PASSWORD`.
+- `https://mirajrecovery.com/sitemap.xml` → contient les 7 pages (accueil, 4 services, 2 légales).
+- `https://mirajrecovery.com/server/server.js` → HTTP 404.

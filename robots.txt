@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://miraj-recouv.com/sitemap.xml
+Sitemap: https://mirajrecovery.com/sitemap.xml

@@ -99,7 +99,7 @@ function initDB() {
       about_text: "Cabinet de recouvrement & contentieux en Tunisie et à l'international. Honoraires 100% au résultat.",
       seo_title: "Recouvrement de créances en Tunisie | MIRAJ Recouvrement",
       seo_desc: "Recouvrement de créances en Tunisie et à l'international : amiable, judiciaire, relance commerciale et études de solvabilité. Honoraires au résultat.",
-      seo_canonical: "https://miraj-recouv.com/",
+      seo_canonical: "https://mirajrecovery.com/",
       seo_geo: "Ben Arous, Tunisie (TN-13) — Lat: 36.7617263, Long: 10.2248333",
       admin_path: "admin"
     };

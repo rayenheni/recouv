@@ -182,7 +182,7 @@ function buildMimeMessage({ from, to, replyTo, subject, text, html }) {
     ...(replyTo && EMAIL_RE.test(stripCrlf(replyTo)) ? [`Reply-To: <${stripCrlf(replyTo)}>`] : []),
     `Subject: ${encodeMimeWord(subject)}`,
     `Date: ${new Date().toUTCString()}`,
-    `Message-ID: <${rnd}@${stripCrlf(from).split('@')[1] || 'miraj-recouv.com'}>`,
+    `Message-ID: <${rnd}@${stripCrlf(from).split('@')[1] || 'mirajrecovery.com'}>`,
     'MIME-Version: 1.0',
     `Content-Type: multipart/alternative; boundary="${boundary}"`,
   ];
@@ -259,14 +259,14 @@ export async function sendSmtpMail(config, message) {
     const greet = await session.readReply();
     if (!greet.startsWith('220')) throw new Error(`Réponse SMTP initiale invalide: ${greet.slice(0, 120)}`);
 
-    let ehlo = await session.command('EHLO miraj-recouv.com', [250]);
+    let ehlo = await session.command('EHLO mirajrecovery.com', [250]);
 
     if (!useImplicitTls) {
       await session.command('STARTTLS', [220]);
       session.release();
       socket = socket.startTls();
       session = createSocketSession(socket);
-      ehlo = await session.command('EHLO miraj-recouv.com', [250]);
+      ehlo = await session.command('EHLO mirajrecovery.com', [250]);
     }
 
     if (config.user && config.pass) {
@@ -340,7 +340,7 @@ export function buildContactEmail(c) {
   const wa = waDigits(c.telephone);
   const subject = `Nouveau contact : ${stripCrlf(c.nom)}${c.service ? ' — ' + stripCrlf(c.service) : ''}`;
   const text = [
-    'Nouvelle demande de contact reçue sur miraj-recouv.com',
+    'Nouvelle demande de contact reçue sur mirajrecovery.com',
     `Nom : ${c.nom}`,
     `Entreprise : ${c.entreprise || '—'}`,
     `Email : ${c.email}`,

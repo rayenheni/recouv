@@ -155,7 +155,7 @@ function getCorsHeaders(request, env) {
     return { headers, allowed: true };
   }
 
-  const allowedList = (env.ALLOWED_ORIGINS || 'https://miraj-recouv.com,https://www.miraj-recouv.com')
+  const allowedList = (env.ALLOWED_ORIGINS || 'https://mirajrecovery.com,https://www.mirajrecovery.com,https://recouv.pages.dev')
     .split(',').map((o) => o.trim().toLowerCase()).filter(Boolean);
   if (allowedList.includes(origin.toLowerCase())) {
     headers['Access-Control-Allow-Origin'] = origin;

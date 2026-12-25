@@ -46,11 +46,11 @@ export async function onRequest(context) {
     const isAllowedHost =
       host === 'recouv.pages.dev' ||
       host.endsWith('.recouv.pages.dev') ||
-      host === 'miraj-recouv.com' ||
-      host === 'www.miraj-recouv.com';
+      host === 'mirajrecovery.com' ||
+      host === 'www.mirajrecovery.com';
     let text = await assetRes.text();
-    if (isAllowedHost && url.origin !== 'https://miraj-recouv.com') {
-      text = text.replaceAll('https://miraj-recouv.com', url.origin);
+    if (isAllowedHost && url.origin !== 'https://mirajrecovery.com') {
+      text = text.replaceAll('https://mirajrecovery.com', url.origin);
     }
     return new Response(text, {
       status: 200,

@@ -17,7 +17,7 @@ const corsOptions = {
     // En environnement de développement, toutes origines acceptées
     if (!isProd) return callback(null, true);
 
-    const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'https://miraj-recouv.com,https://www.miraj-recouv.com')
+    const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'https://mirajrecovery.com,https://www.mirajrecovery.com')
       .split(',')
       .map(o => o.trim().toLowerCase());
 

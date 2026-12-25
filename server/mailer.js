@@ -167,7 +167,7 @@ function buildMimeMessage({ from, to, replyTo, subject, text, html }) {
     ...(replyTo && EMAIL_RE.test(stripCrlf(replyTo)) ? [`Reply-To: <${stripCrlf(replyTo)}>`] : []),
     `Subject: ${encodeMimeWord(subject)}`,
     `Date: ${new Date().toUTCString()}`,
-    `Message-ID: <${crypto.randomBytes(12).toString('hex')}@${stripCrlf(from).split('@')[1] || 'miraj-recouv.com'}>`,
+    `Message-ID: <${crypto.randomBytes(12).toString('hex')}@${stripCrlf(from).split('@')[1] || 'mirajrecovery.com'}>`,
     'MIME-Version: 1.0',
     `Content-Type: multipart/alternative; boundary="${boundary}"`,
   ];
@@ -291,7 +291,7 @@ function sendSmtpMail(config, message, { allowInsecure = false } = {}) {
         const greet = await activeReader.readReply();
         if (!greet.startsWith('220')) throw new Error(`Réponse SMTP initiale invalide: ${greet.slice(0, 120)}`);
 
-        let ehlo = await activeReader.command('EHLO miraj-recouv.com', [250]);
+        let ehlo = await activeReader.command('EHLO mirajrecovery.com', [250]);
 
         if (!useImplicitTls && !allowInsecure) {
           await activeReader.command('STARTTLS', [220]);
@@ -303,7 +303,7 @@ function sendSmtpMail(config, message, { allowInsecure = false } = {}) {
           });
           sock = tlsSock;
           activeReader = createLineReader(sock);
-          ehlo = await activeReader.command('EHLO miraj-recouv.com', [250]);
+          ehlo = await activeReader.command('EHLO mirajrecovery.com', [250]);
         }
 
         if (config.user && config.pass) {
@@ -378,7 +378,7 @@ function buildContactEmail(c) {
   const waHref = wa ? `https://wa.me/${wa}` : '';
   const subject = `Nouveau contact : ${stripCrlf(c.nom)}${c.service ? ' — ' + stripCrlf(c.service) : ''}`;
   const text = [
-    'Nouvelle demande de contact reçue sur miraj-recouv.com',
+    'Nouvelle demande de contact reçue sur mirajrecovery.com',
     `Nom : ${c.nom}`,
     `Entreprise : ${c.entreprise || '—'}`,
     `Email : ${c.email}`,
