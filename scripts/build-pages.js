@@ -20,6 +20,7 @@ const PUBLIC_FILES = [
   'robots.txt',
   'sitemap.xml',
   'llms.txt',
+  'googlef2f7cc91fc6ae93d.html',
   '_headers',
   '_redirects',
 ];
