@@ -25,6 +25,18 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const p = url.pathname;
 
+  // Servir le fichier Google Search Console directement en HTTP 200
+  // (évite la redirection 308 automatique de Cloudflare Pages sur .html)
+  if (p === '/googlef2f7cc91fc6ae93d.html') {
+    return new Response('google-site-verification: googlef2f7cc91fc6ae93d.html', {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'public, max-age=3600',
+      },
+    });
+  }
+
   // Fast-path : aucune requête D1 sur l'API, les assets statiques et les pages publiques connues
   if (
     p.startsWith('/api/') ||
