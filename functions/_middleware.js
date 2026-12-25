@@ -37,6 +37,30 @@ export async function onRequest(context) {
     });
   }
 
+  // Adapter dynamiquement le domaine dans sitemap.xml et robots.txt
+  // (évite l'erreur Google Search Console "URL non autorisée" sur recouv.pages.dev)
+  if (p === '/sitemap.xml' || p === '/robots.txt') {
+    const assetRes = await env.ASSETS.fetch(request);
+    if (!assetRes.ok) return assetRes;
+    const host = url.hostname.toLowerCase();
+    const isAllowedHost =
+      host === 'recouv.pages.dev' ||
+      host.endsWith('.recouv.pages.dev') ||
+      host === 'miraj-recouv.com' ||
+      host === 'www.miraj-recouv.com';
+    let text = await assetRes.text();
+    if (isAllowedHost && url.origin !== 'https://miraj-recouv.com') {
+      text = text.replaceAll('https://miraj-recouv.com', url.origin);
+    }
+    return new Response(text, {
+      status: 200,
+      headers: {
+        'Content-Type': p === '/sitemap.xml' ? 'application/xml; charset=utf-8' : 'text/plain; charset=utf-8',
+        'Cache-Control': 'public, max-age=3600',
+      },
+    });
+  }
+
   // Fast-path : aucune requête D1 sur l'API, les assets statiques et les pages publiques connues
   if (
     p.startsWith('/api/') ||
